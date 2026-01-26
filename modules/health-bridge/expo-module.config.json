@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["HealthBridgeModule"]
+  },
+  "android": {
+    "modules": ["com.valencia.healthbridge.HealthBridgeModule"]
+  }
+}
