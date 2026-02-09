@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, Alert, Share, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, Alert, Share, TouchableOpacity, useColorScheme } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeInDown, FadeIn } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Card } from '@/components/ui/Card';
+import { SportyScreenHeader } from '@/components/layout/SportyScreenHeader';
 import { useDuels } from '@/lib/duels';
 
 export default function PairingScreen() {
+  const colorScheme = useColorScheme();
+  const accentColor = colorScheme === 'dark' ? '#d6fe51' : '#16a34a';
+
   const {
     activeDuel,
     opponent,
@@ -77,7 +81,7 @@ export default function PairingScreen() {
   const handleShareInviteCode = async (code: string) => {
     try {
       await Share.share({
-        message: `Join my health duel on Valencia Health! Use invite code: ${code}`,
+        message: `Join my health duel on GetFit! Use invite code: ${code}`,
         title: 'Join My Health Duel',
       });
     } catch (error) {
@@ -123,26 +127,26 @@ export default function PairingScreen() {
     return (
       <Card>
         <View className="items-center py-1">
-          <View className="w-12 h-12 rounded-full mb-2 items-center justify-center bg-primary/15">
+          <View className="w-12 h-12 rounded-full mb-2 items-center justify-center bg-primary-dark/20">
             <Ionicons
               name={hasPendingDuel ? 'hourglass-outline' : 'flash'}
               size={24}
-              color="#007AFF"
+              color={accentColor}
             />
           </View>
 
-          <Text className="text-[18px] font-bold text-black dark:text-white mb-1">
+          <Text className="text-[18px] font-bold text-white mb-1">
             {hasPendingDuel ? 'Waiting for Opponent' : 'Active Duel'}
           </Text>
 
           {hasPendingDuel ? (
             <>
-              <Text className="text-[13px] text-[#8E8E93] text-center mb-3">
+              <Text className="text-[13px] text-white/50 text-center mb-3">
                 Share your invite code with a friend
               </Text>
 
-              <View className="bg-surface dark:bg-[#2C2C2E] px-4 py-3 rounded-xl mb-3 w-full">
-                <Text className="text-[22px] font-bold text-primary text-center tracking-wider">
+              <View className="bg-white/10 px-4 py-3 rounded-xl mb-3 w-full">
+                <Text className="text-[22px] font-bold text-primary-dark text-center tracking-wider">
                   {activeDuel.inviteCode}
                 </Text>
               </View>
@@ -170,10 +174,10 @@ export default function PairingScreen() {
             </>
           ) : (
             <>
-              <Text className="text-[11px] text-[#8E8E93]">
+              <Text className="text-[11px] text-white/50">
                 Competing against
               </Text>
-              <Text className="text-[17px] font-semibold text-black dark:text-white mb-3">
+              <Text className="text-[17px] font-semibold text-white mb-3">
                 {opponent?.displayName || 'Unknown'}
               </Text>
 
@@ -203,14 +207,14 @@ export default function PairingScreen() {
         {/* Create Duel */}
         <Card>
           <View className="items-center py-1">
-            <View className="w-12 h-12 rounded-full mb-2 items-center justify-center bg-primary/15">
-              <Ionicons name="add-circle-outline" size={24} color="#007AFF" />
+            <View className="w-12 h-12 rounded-full mb-2 items-center justify-center bg-primary-dark/20">
+              <Ionicons name="add-circle-outline" size={24} color={accentColor} />
             </View>
 
-            <Text className="text-[18px] font-bold text-black dark:text-white mb-1">
+            <Text className="text-[18px] font-bold text-white mb-1">
               Create a Duel
             </Text>
-            <Text className="text-[13px] text-[#8E8E93] text-center mb-3">
+            <Text className="text-[13px] text-white/50 text-center mb-3">
               Start a new health duel and invite a friend
             </Text>
 
@@ -225,23 +229,23 @@ export default function PairingScreen() {
         </Card>
 
         {/* Divider */}
-        <View className="flex-row items-center py-1">
-          <View className="flex-1 h-px bg-borderLight dark:bg-[#38383A]" />
-          <Text className="px-3 text-[11px] text-[#8E8E93]">or</Text>
-          <View className="flex-1 h-px bg-borderLight dark:bg-[#38383A]" />
+          <View className="flex-row items-center py-1">
+          <View className="flex-1 h-px bg-white/20" />
+          <Text className="px-3 text-[11px] text-white/50">or</Text>
+          <View className="flex-1 h-px bg-white/20" />
         </View>
 
         {/* Join Duel */}
         <Card>
           <View className="items-center py-1">
-            <View className="w-12 h-12 rounded-full mb-2 items-center justify-center bg-train/15">
-              <Ionicons name="people-outline" size={24} color="#34C759" />
+            <View className="w-12 h-12 rounded-full mb-2 items-center justify-center bg-train/20">
+              <Ionicons name="people-outline" size={24} color={accentColor} />
             </View>
 
-            <Text className="text-[18px] font-bold text-black dark:text-white mb-1">
+            <Text className="text-[18px] font-bold text-white mb-1">
               Join a Duel
             </Text>
-            <Text className="text-[13px] text-[#8E8E93] text-center mb-3">
+            <Text className="text-[13px] text-white/50 text-center mb-3">
               Enter an invite code to join a friend's duel
             </Text>
 
@@ -272,20 +276,12 @@ export default function PairingScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F2F2F7] dark:bg-black" edges={['top']}>
+    <SafeAreaView className="flex-1 bg-black" edges={['top']}>
       <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 100 }}>
-        {/* Header */}
-        <Animated.View
-          entering={FadeIn.duration(300)}
-          className="px-4 pt-1 pb-2 bg-[#F2F2F7] dark:bg-black"
-        >
-          <Text className="text-[28px] font-bold text-black dark:text-white">
-            Duel
-          </Text>
-          <Text className="text-[13px] text-[#8E8E93]">
-            Compete with friends to stay healthy
-          </Text>
-        </Animated.View>
+        <SportyScreenHeader
+          title="Duel"
+          subtitle="Compete with friends to stay healthy"
+        />
 
         {/* Content */}
         <Animated.View
@@ -302,31 +298,31 @@ export default function PairingScreen() {
             className="px-4 mt-3"
           >
             <Card>
-              <Text className="text-[15px] font-semibold text-black dark:text-white mb-2">
+              <Text className="text-[15px] font-semibold text-white mb-2">
                 How It Works
               </Text>
               <View className="gap-2">
                 <View className="flex-row items-center">
-                  <View className="w-5 h-5 rounded-full bg-primary/15 items-center justify-center mr-2">
-                    <Text className="text-[10px] font-semibold text-primary">1</Text>
+                  <View className="w-5 h-5 rounded-full bg-primary-dark/20 items-center justify-center mr-2">
+                    <Text className="text-[10px] font-semibold text-primary-dark">1</Text>
                   </View>
-                  <Text className="text-[13px] text-black dark:text-white flex-1">
+                  <Text className="text-[13px] text-white flex-1">
                     Create or join a duel with an invite code
                   </Text>
                 </View>
                 <View className="flex-row items-center">
-                  <View className="w-5 h-5 rounded-full bg-primary/15 items-center justify-center mr-2">
-                    <Text className="text-[10px] font-semibold text-primary">2</Text>
+                  <View className="w-5 h-5 rounded-full bg-primary-dark/20 items-center justify-center mr-2">
+                    <Text className="text-[10px] font-semibold text-primary-dark">2</Text>
                   </View>
-                  <Text className="text-[13px] text-black dark:text-white flex-1">
+                  <Text className="text-[13px] text-white flex-1">
                     Track daily health (steps, workouts, sleep)
                   </Text>
                 </View>
                 <View className="flex-row items-center">
-                  <View className="w-5 h-5 rounded-full bg-primary/15 items-center justify-center mr-2">
-                    <Text className="text-[10px] font-semibold text-primary">3</Text>
+                  <View className="w-5 h-5 rounded-full bg-primary-dark/20 items-center justify-center mr-2">
+                    <Text className="text-[10px] font-semibold text-primary-dark">3</Text>
                   </View>
-                  <Text className="text-[13px] text-black dark:text-white flex-1">
+                  <Text className="text-[13px] text-white flex-1">
                     Earn points and win tickets for rewards
                   </Text>
                 </View>

@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeInDown, FadeIn } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { Card } from '@/components/ui/Card';
+import { SportyScreenHeader } from '@/components/layout/SportyScreenHeader';
 import { useAuth } from '@/lib/supabase/AuthProvider';
 import { useSyncEngine } from '@/lib/health/useSyncEngine';
 import { router } from 'expo-router';
@@ -125,7 +126,7 @@ export default function SettingsScreen() {
           onPress: () => {
             Alert.alert(
               'Contact Support',
-              'To delete your account, please contact support at support@valenciahealth.com',
+              'To delete your account, please contact support at support@getfit.app',
               [{ text: 'OK' }]
             );
           },
@@ -156,38 +157,32 @@ export default function SettingsScreen() {
     >
       <Text
         className={`text-[13px] ${
-          isDestructive ? 'text-danger' : 'text-black dark:text-white'
+          isDestructive ? 'text-danger' : 'text-white'
         }`}
       >
         {label}
       </Text>
       <View className="flex-row items-center">
         {value && (
-          <Text className="text-[13px] text-[#8E8E93] mr-2">{value}</Text>
+          <Text className="text-[13px] text-white/50 mr-2">{value}</Text>
         )}
         {showChevron && onPress && (
-          <Ionicons name="chevron-forward" size={16} color="#C7C7CC" />
+          <Ionicons name="chevron-forward" size={16} color="rgba(255,255,255,0.4)" />
         )}
       </View>
     </TouchableOpacity>
   );
 
   const SectionHeader = ({ title }: { title: string }) => (
-    <Text className="text-[11px] font-normal text-[#8E8E93] uppercase tracking-wide px-4 pb-1 pt-4">
+    <Text className="text-[11px] font-normal text-white/50 uppercase tracking-wide px-4 pb-1 pt-4">
       {title}
     </Text>
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F2F2F7] dark:bg-black" edges={['top']}>
+    <SafeAreaView className="flex-1 bg-black" edges={['top']}>
       <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 100 }}>
-        {/* Header */}
-        <Animated.View
-          entering={FadeIn.duration(300)}
-          className="px-4 pt-1 pb-1 bg-[#F2F2F7] dark:bg-black"
-        >
-          <Text className="text-[28px] font-bold text-black dark:text-white">Settings</Text>
-        </Animated.View>
+        <SportyScreenHeader title="Settings" />
 
         {/* Account Section */}
         <Animated.View entering={FadeInDown.delay(100).springify()}>
@@ -201,13 +196,13 @@ export default function SettingsScreen() {
             <View className="px-3">
               {user && (
                 <>
-                  <View className="py-2 border-b border-borderLight dark:border-[#38383A]">
-                    <Text className="text-[11px] text-[#8E8E93]">Email</Text>
-                    <Text className="text-[13px] text-black dark:text-white">{user.email}</Text>
+                  <View className="py-2 border-b border-white/10">
+                    <Text className="text-[11px] text-white/50">Email</Text>
+                    <Text className="text-[13px] text-white">{user.email}</Text>
                   </View>
-                  <View className="py-2 border-b border-borderLight dark:border-[#38383A]">
-                    <Text className="text-[11px] text-[#8E8E93]">User ID</Text>
-                    <Text className="text-[11px] text-[#8E8E93] font-mono">{user.id}</Text>
+                  <View className="py-2 border-b border-white/10">
+                    <Text className="text-[11px] text-white/50">User ID</Text>
+                    <Text className="text-[11px] text-white/50 font-mono">{user.id}</Text>
                   </View>
                   <SettingsRow
                     label="Sign Out"
@@ -234,11 +229,11 @@ export default function SettingsScreen() {
               <TouchableOpacity
                 onPress={handleRequestHealthPermissions}
                 disabled={isRequestingPermissions}
-                className="py-2 border-b border-borderLight dark:border-[#38383A]"
+                className="py-2 border-b border-white/10"
               >
                 <View className="flex-row items-center justify-between">
                   <View className="flex-1">
-                    <Text className="text-[13px] text-black dark:text-white">
+                    <Text className="text-[13px] text-white">
                       Health Permissions
                     </Text>
                     <View className="flex-row items-center mt-0.5">
@@ -251,7 +246,7 @@ export default function SettingsScreen() {
                             : 'bg-danger'
                         }`}
                       />
-                      <Text className="text-[11px] text-[#8E8E93]">
+                      <Text className="text-[11px] text-white/50">
                         {permissionStatus === 'authorized'
                           ? 'Granted'
                           : permissionStatus === 'unavailable'
@@ -262,17 +257,17 @@ export default function SettingsScreen() {
                       </Text>
                     </View>
                   </View>
-                  <Text className="text-[13px] text-[#C7C7CC]">
+                  <Text className="text-[13px] text-white/40">
                     {isRequestingPermissions ? '...' : '›'}
                   </Text>
                 </View>
               </TouchableOpacity>
 
-              <View className="py-2 border-b border-borderLight dark:border-[#38383A]">
-                <Text className="text-[13px] text-black dark:text-white">
+              <View className="py-2 border-b border-white/10">
+                <Text className="text-[13px] text-white">
                   Last Synced
                 </Text>
-                <Text className="text-[11px] text-[#8E8E93]">
+                <Text className="text-[11px] text-white/50">
                   {lastSync
                     ? `${lastSync.toLocaleDateString()} at ${lastSync.toLocaleTimeString()}`
                     : 'Never synced'}
@@ -305,10 +300,10 @@ export default function SettingsScreen() {
                   );
                 }}
                 disabled={isSyncing}
-                className="py-2 border-b border-borderLight dark:border-[#38383A]"
+                className="py-2 border-b border-white/10"
               >
                 <View className="flex-row items-center justify-between">
-                  <Text className="text-[13px] text-primary">
+                  <Text className="text-[13px] text-primary-dark">
                     {isSyncing
                       ? syncProgress
                         ? `Syncing... ${syncProgress.current}/${syncProgress.total}`
@@ -372,23 +367,23 @@ export default function SettingsScreen() {
                 onPress={() => {
                   Alert.alert(
                     'Privacy Policy',
-                    'View our privacy policy at:\nhttps://valenciahealth.com/privacy'
+                    'View our privacy policy at:\nhttps://getfit.app/privacy'
                   );
                 }}
               />
-              <View className="border-b border-borderLight dark:border-[#38383A]" />
+              <View className="border-b border-white/10" />
               <SettingsRow
                 label="Terms of Service"
                 onPress={() => {
                   Alert.alert(
                     'Terms of Service',
-                    'View our terms of service at:\nhttps://valenciahealth.com/terms'
+                    'View our terms of service at:\nhttps://getfit.app/terms'
                   );
                 }}
               />
             </View>
           </Card>
-          <Text className="text-[10px] text-[#8E8E93] px-4 pt-1">
+          <Text className="text-[10px] text-white/40 px-4 pt-1">
             Your health data is encrypted and stored securely.
           </Text>
         </Animated.View>
@@ -408,29 +403,29 @@ export default function SettingsScreen() {
                 value={Constants.expoConfig?.version || '1.0.0'}
                 showChevron={false}
               />
-              <View className="border-b border-borderLight dark:border-[#38383A]" />
+              <View className="border-b border-white/10" />
               <SettingsRow
                 label="Build"
                 value={String(Constants.expoConfig?.ios?.buildNumber || Constants.expoConfig?.android?.versionCode || '1')}
                 showChevron={false}
               />
-              <View className="border-b border-borderLight dark:border-[#38383A]" />
+              <View className="border-b border-white/10" />
               <SettingsRow
                 label="Contact Support"
                 onPress={() => {
                   Alert.alert(
                     'Support',
-                    'Need help? Contact us at:\nsupport@valenciahealth.com'
+                    'Need help? Contact us at:\nsupport@getfit.app'
                   );
                 }}
               />
-              <View className="border-b border-borderLight dark:border-[#38383A]" />
+              <View className="border-b border-white/10" />
               <SettingsRow
                 label="Rate the App"
                 onPress={() => {
                   Alert.alert(
                     'Rate Us',
-                    'Enjoying Valencia Health? Please rate us on the App Store or Google Play!'
+                    'Enjoying GetFit? Please rate us on the App Store or Google Play!'
                   );
                 }}
               />
@@ -462,8 +457,8 @@ export default function SettingsScreen() {
           entering={FadeInDown.delay(600).springify()}
           className="px-4 pt-4 pb-2 items-center"
         >
-          <Text className="text-[11px] text-[#8E8E93] text-center">
-            Valencia Health
+          <Text className="text-[11px] text-white/40 text-center">
+            GetFit
           </Text>
         </Animated.View>
       </ScrollView>

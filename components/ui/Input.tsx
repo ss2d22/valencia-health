@@ -35,9 +35,9 @@ export function Input({
       <View
         className={`
           flex-row items-center
-          bg-surface dark:bg-slate-800
-          border-2 rounded-xl px-4
-          ${error ? 'border-danger' : isFocused ? 'border-primary' : 'border-border dark:border-slate-700'}
+          bg-surface dark:bg-white/5
+          border-2 rounded-2xl px-4
+          ${error ? 'border-danger' : isFocused ? 'border-primary dark:border-primary-dark' : 'border-border dark:border-white/20'}
           ${className}
         `}
       >

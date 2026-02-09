@@ -8,65 +8,67 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // iOS System Blue as primary
+        // GetFit - light: green, dark: lime (#d6fe51)
         primary: {
-          DEFAULT: '#007AFF',
-          light: '#5AC8FA',
-          dark: '#0051A8',
+          DEFAULT: '#16a34a',
+          light: '#22c55e',
+          dark: '#d6fe51',
         },
         secondary: {
-          DEFAULT: '#5856D6',
+          DEFAULT: '#0d9488',
+          light: '#14b8a6',
+          dark: '#d6fe51',
         },
         accent: {
-          DEFAULT: '#FF9500',
+          DEFAULT: '#16a34a',
+          dark: '#d6fe51',
         },
-        // iOS System Colors for status
+        // Status colors
         success: {
-          DEFAULT: '#34C759',
-          light: '#6DD58C',
-          dark: '#248A3D',
+          DEFAULT: '#16a34a',
+          light: '#22c55e',
+          dark: '#15803d',
         },
         danger: {
-          DEFAULT: '#FF3B30',
-          light: '#FF6961',
-          dark: '#C41E1E',
+          DEFAULT: '#ef4444',
+          light: '#f87171',
+          dark: '#dc2626',
         },
         warning: {
-          DEFAULT: '#FF9500',
-          light: '#FFB340',
-          dark: '#C77700',
+          DEFAULT: '#f59e0b',
+          light: '#fbbf24',
+          dark: '#d97706',
         },
         info: {
-          DEFAULT: '#007AFF',
+          DEFAULT: '#0ea5e9',
         },
-        // Health ring colors (iOS system colors)
+        // Health ring colors
         move: {
-          DEFAULT: '#FF3B30',
-          light: '#FF6961',
-          dark: '#C41E1E',
+          DEFAULT: '#ef4444',
+          light: '#f87171',
+          dark: '#dc2626',
         },
         train: {
-          DEFAULT: '#34C759',
-          light: '#6DD58C',
-          dark: '#248A3D',
+          DEFAULT: '#16a34a',
+          light: '#22c55e',
+          dark: '#15803d',
         },
         recover: {
-          DEFAULT: '#007AFF',
-          light: '#5AC8FA',
-          dark: '#0051A8',
+          DEFAULT: '#0ea5e9',
+          light: '#38bdf8',
+          dark: '#0284c7',
         },
-        // iOS Text colors
-        text: '#000000',
-        textSecondary: 'rgba(60, 60, 67, 0.6)',
-        textMuted: 'rgba(60, 60, 67, 0.3)',
-        // iOS Backgrounds
+        // Text colors
+        text: '#0f172a',
+        textSecondary: 'rgba(15, 23, 42, 0.7)',
+        textMuted: 'rgba(15, 23, 42, 0.5)',
+        // Backgrounds
         background: '#FFFFFF',
-        surface: '#F2F2F7',
-        surfaceSecondary: '#E5E5EA',
-        border: '#C6C6C8',
-        borderLight: '#E5E5EA',
-        // Grouped table background
-        grouped: '#F2F2F7',
+        surface: '#F5F7F4',
+        surfaceSecondary: '#e5e7eb',
+        border: '#d1d5db',
+        borderLight: '#e5e7eb',
+        grouped: '#F5F7F4',
       },
       fontFamily: {
         sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'system-ui', 'sans-serif'],
@@ -88,11 +90,16 @@ module.exports = {
         'ios': '10px',
         'ios-lg': '12px',
         'ios-xl': '16px',
+        '2xl': '16px',
+        '3xl': '24px',
+        'pill': '9999px',
       },
       boxShadow: {
         'ios-sm': '0 1px 3px rgba(0, 0, 0, 0.04)',
         'ios': '0 2px 8px rgba(0, 0, 0, 0.08)',
         'ios-lg': '0 4px 16px rgba(0, 0, 0, 0.12)',
+        'glow': '0 0 20px rgba(214, 254, 81, 0.3)',
+        'glow-green': '0 0 20px rgba(22, 163, 74, 0.25)',
       },
     },
   },

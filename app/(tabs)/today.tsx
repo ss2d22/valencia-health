@@ -5,6 +5,7 @@ import Animated, { FadeInDown, FadeIn } from 'react-native-reanimated';
 import { RingsDisplay } from '@/components/rings/RingsDisplay';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
+import { SportyScreenHeader } from '@/components/layout/SportyScreenHeader';
 import { MorningBriefingCard, CoachingTipCard } from '@/components/ai';
 import type { DailyScores } from '@/types/health';
 import { format } from 'date-fns';
@@ -15,6 +16,7 @@ import { useAuth } from '@/lib/supabase/AuthProvider';
 import { supabase } from '@/lib/supabase/client';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { useColorScheme } from 'react-native';
 
 export default function TodayScreen() {
   const [refreshing, setRefreshing] = useState(false);
@@ -230,6 +232,9 @@ export default function TodayScreen() {
     ? Math.abs(displayScores.totalScore - opponentScores.totalScore)
     : 0;
 
+  const colorScheme = useColorScheme();
+  const accentColor = colorScheme === 'dark' ? '#d6fe51' : '#16a34a';
+
   const opponentName = activeDuel
     ? activeDuel.userAId === user?.id
       ? activeDuel.userB?.displayName || 'Friend'
@@ -240,37 +245,32 @@ export default function TodayScreen() {
 
   if (isLoading && !showSyncProgress) {
     return (
-      <SafeAreaView className="flex-1 bg-[#F2F2F7] dark:bg-black items-center justify-center">
-        <ActivityIndicator size="large" color="#007AFF" />
-        <Text className="text-[15px] text-[#8E8E93] mt-4">Loading...</Text>
+      <SafeAreaView className="flex-1 bg-black items-center justify-center">
+        <ActivityIndicator size="large" color={accentColor} />
+        <Text className="text-[15px] text-white/60 mt-4">Loading...</Text>
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F2F2F7] dark:bg-black" edges={['top']}>
+    <SafeAreaView className="flex-1 bg-black" edges={['top']}>
       <ScrollView
         className="flex-1"
         contentContainerStyle={{ paddingBottom: 100 }}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#007AFF" />
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={accentColor} />
         }
       >
-        <Animated.View
-          entering={FadeIn.duration(300)}
-          className="px-4 pt-1 pb-2 bg-[#F2F2F7] dark:bg-black"
-        >
-          <Text className="text-[28px] font-bold text-black dark:text-white">Today</Text>
-          <Text className="text-[13px] text-[#8E8E93]">
-            {format(new Date(), 'EEEE, MMMM d')}
-          </Text>
-        </Animated.View>
+        <SportyScreenHeader
+          title="Today"
+          subtitle={format(new Date(), 'EEEE, MMMM d')}
+        />
 
         {showSyncProgress && (
           <View className="px-4 mb-2">
-            <View className="bg-primary/10 rounded-lg px-3 py-2 flex-row items-center">
-              <ActivityIndicator size="small" color="#007AFF" />
-              <Text className="text-[13px] text-primary ml-2 flex-1">
+            <View className="bg-primary-dark/20 rounded-2xl px-4 py-3 flex-row items-center">
+              <ActivityIndicator size="small" color={accentColor} />
+              <Text className="text-[13px] text-primary-dark ml-2 flex-1">
                 Syncing {syncProgress.current}/{syncProgress.total} days...
               </Text>
             </View>
@@ -287,35 +287,35 @@ export default function TodayScreen() {
               <RingsDisplay scores={displayScores} size="md" />
             </View>
 
-            <View className="flex-row justify-between pt-3 border-t border-borderLight dark:border-[#38383A]">
+            <View className="flex-row justify-between pt-3 border-t border-white/10">
               <View className="items-center flex-1">
-                <Text className="text-[24px] font-bold text-primary">
+                <Text className="text-[24px] font-bold text-primary-dark">
                   {displayScores.totalScore}
                 </Text>
-                <Text className="text-[11px] text-[#8E8E93]">Total</Text>
+                <Text className="text-[11px] text-white/50">Total</Text>
               </View>
               <View className="items-center flex-1">
                 <Text className="text-[20px] font-semibold text-move">
                   {displayScores.moveScore}
                 </Text>
-                <Text className="text-[11px] text-[#8E8E93]">Move</Text>
+                <Text className="text-[11px] text-white/50">Move</Text>
               </View>
               <View className="items-center flex-1">
                 <Text className="text-[20px] font-semibold text-train">
                   {displayScores.trainScore}
                 </Text>
-                <Text className="text-[11px] text-[#8E8E93]">Train</Text>
+                <Text className="text-[11px] text-white/50">Train</Text>
               </View>
               <View className="items-center flex-1">
                 <Text className="text-[20px] font-semibold text-recover">
                   {displayScores.recoverScore}
                 </Text>
-                <Text className="text-[11px] text-[#8E8E93]">Recover</Text>
+                <Text className="text-[11px] text-white/50">Recover</Text>
               </View>
             </View>
 
             {displayScores.vitalsBonus > 0 && (
-              <View className="mt-2 bg-success/10 p-2 rounded-lg">
+              <View className="mt-2 bg-success/20 p-3 rounded-2xl">
                 <Text className="text-[12px] font-medium text-success text-center">
                   +{displayScores.vitalsBonus} Vitals Bonus
                 </Text>
@@ -328,12 +328,12 @@ export default function TodayScreen() {
           <Animated.View entering={FadeInDown.delay(150).springify()} className="px-4 mb-2">
             <Card>
               <View className="flex-row items-center justify-between mb-2">
-                <Text className="text-[15px] font-semibold text-black dark:text-white">
+                <Text className="text-[15px] font-semibold text-white">
                   Head to Head
                 </Text>
                 <View
-                  className={`px-2 py-0.5 rounded-full ${
-                    isWinning ? 'bg-success/15' : 'bg-danger/15'
+                  className={`px-3 py-1 rounded-full ${
+                    isWinning ? 'bg-success/25' : 'bg-danger/20'
                   }`}
                 >
                   <Text
@@ -348,25 +348,25 @@ export default function TodayScreen() {
 
               <View className="flex-row items-center">
                 <View className="flex-1">
-                  <Text className="text-[11px] text-[#8E8E93]">You</Text>
-                  <Text className="text-[22px] font-bold text-black dark:text-white">
+                  <Text className="text-[11px] text-white/50">You</Text>
+                  <Text className="text-[22px] font-bold text-white">
                     {displayScores.totalScore}
                   </Text>
                 </View>
 
                 <View className="items-center px-3">
-                  <Text className="text-[11px] font-semibold text-[#8E8E93]">vs</Text>
+                  <Text className="text-[11px] font-semibold text-white/50">vs</Text>
                 </View>
 
                 <View className="flex-1 items-end">
-                  <Text className="text-[11px] text-[#8E8E93]">{opponentName}</Text>
-                  <Text className="text-[22px] font-bold text-black dark:text-white">
+                  <Text className="text-[11px] text-white/50">{opponentName}</Text>
+                  <Text className="text-[22px] font-bold text-white">
                     {opponentScores.totalScore}
                   </Text>
                 </View>
               </View>
 
-              <View className={`mt-2 p-2 rounded-lg ${isWinning ? 'bg-success/10' : 'bg-warning/10'}`}>
+              <View className={`mt-2 p-3 rounded-2xl ${isWinning ? 'bg-success/20' : 'bg-warning/15'}`}>
                 <Text className={`text-[11px] font-medium text-center ${isWinning ? 'text-success' : 'text-warning'}`}>
                   {isWinning
                     ? `You're ahead by ${scoreDifference} points!`
@@ -382,39 +382,39 @@ export default function TodayScreen() {
             <Card>
               <View className="flex-row items-center justify-between mb-2">
                 <View className="flex-row items-center">
-                  <View className="w-6 h-6 rounded-full bg-primary/15 items-center justify-center mr-2">
-                    <Ionicons name="newspaper" size={12} color="#007AFF" />
+                  <View className="w-6 h-6 rounded-full bg-primary-dark/20 items-center justify-center mr-2">
+                    <Ionicons name="newspaper" size={12} color={accentColor} />
                   </View>
-                  <Text className="text-[15px] font-semibold text-black dark:text-white">
-                    Daily Recap
-                  </Text>
+                <Text className="text-[15px] font-semibold text-white">
+                  Daily Recap
+                </Text>
                 </View>
-                <Text className="text-[10px] text-[#8E8E93] uppercase">AI</Text>
+                <Text className="text-[10px] text-white/50 uppercase">AI</Text>
               </View>
 
               {recapText ? (
                 <>
-                  <Text className="text-[13px] text-[#3C3C43] dark:text-[#EBEBF5] leading-5">
+                  <Text className="text-[13px] text-white/90 leading-5">
                     {recapText}
                   </Text>
 
-                  <View className="flex-row items-center justify-between mt-2 pt-2 border-t border-borderLight dark:border-[#38383A]">
+                  <View className="flex-row items-center justify-between mt-2 pt-2 border-t border-white/10">
                     <View className="flex-row items-center">
-                      <Text className="text-[11px] text-[#8E8E93] mr-2">Helpful?</Text>
+                      <Text className="text-[11px] text-white/50 mr-2">Helpful?</Text>
                       <Button
                         title=""
                         variant="gray"
                         size="sm"
                         onPress={() => handleRecapRating(1)}
                         className="mr-1"
-                        leftIcon={<Ionicons name="thumbs-up-outline" size={14} color="#007AFF" />}
+                        leftIcon={<Ionicons name="thumbs-up-outline" size={14} color={accentColor} />}
                       />
                       <Button
                         title=""
                         variant="gray"
                         size="sm"
                         onPress={() => handleRecapRating(-1)}
-                        leftIcon={<Ionicons name="thumbs-down-outline" size={14} color="#007AFF" />}
+                        leftIcon={<Ionicons name="thumbs-down-outline" size={14} color={accentColor} />}
                       />
                     </View>
                     <Button
@@ -422,13 +422,13 @@ export default function TodayScreen() {
                       variant="gray"
                       size="sm"
                       onPress={handleGenerateRecap}
-                      leftIcon={<Ionicons name="refresh" size={14} color="#007AFF" />}
+                      leftIcon={<Ionicons name="refresh" size={14} color={accentColor} />}
                     />
                   </View>
                 </>
               ) : (
                 <View className="items-center py-2">
-                  <Text className="text-[13px] text-[#8E8E93] mb-2">
+                  <Text className="text-[13px] text-white/50 mb-2">
                     Get your AI-powered daily summary
                   </Text>
                   <Button
@@ -453,13 +453,13 @@ export default function TodayScreen() {
           <Animated.View entering={FadeInDown.delay(300).springify()} className="px-4 mb-2">
             <Card>
               <View className="items-center py-2">
-                <View className="w-10 h-10 rounded-full bg-primary/10 items-center justify-center mb-2">
-                  <Ionicons name="flash" size={20} color="#007AFF" />
+                <View className="w-10 h-10 rounded-full bg-primary-dark/20 items-center justify-center mb-2">
+                  <Ionicons name="flash" size={20} color={accentColor} />
                 </View>
-                <Text className="text-[15px] font-semibold text-black dark:text-white mb-1">
+                <Text className="text-[15px] font-semibold text-white mb-1">
                   Challenge a Friend
                 </Text>
-                <Text className="text-[12px] text-[#8E8E93] text-center mb-2">
+                <Text className="text-[12px] text-white/50 text-center mb-2">
                   Start a duel to compete daily and earn tickets
                 </Text>
                 <Button
@@ -482,8 +482,8 @@ export default function TodayScreen() {
           </Animated.View>
         )}
 
-        <Animated.View entering={FadeInDown.delay(400).springify()} className="px-4 mt-1">
-          <Text className="text-[10px] text-[#8E8E93] text-center">
+          <Animated.View entering={FadeInDown.delay(400).springify()} className="px-4 mt-1">
+          <Text className="text-[10px] text-white/40 text-center">
             {lastSync ? `Last sync ${format(lastSync, 'h:mm a')}` : 'Pull to refresh'}
           </Text>
         </Animated.View>

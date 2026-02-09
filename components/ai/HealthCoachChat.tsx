@@ -34,6 +34,7 @@ export function HealthCoachChat({ maxHeight = 400, fillContainer = false }: Heal
   const scrollViewRef = useRef<ScrollView>(null);
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
+  const accentColor = isDark ? '#d6fe51' : '#16a34a';
   const insets = useSafeAreaInsets();
 
   // Tab bar height + some padding for input area when in fillContainer mode
@@ -200,11 +201,11 @@ export function HealthCoachChat({ maxHeight = 400, fillContainer = false }: Heal
       marginBottom: 4,
     },
     listItemBullet: {
-      color: '#007AFF',
+      color: accentColor,
       fontSize: 15,
     },
     listItemNumber: {
-      color: '#007AFF',
+      color: accentColor,
       fontSize: 15,
       fontWeight: '600' as const,
     },
@@ -217,7 +218,7 @@ export function HealthCoachChat({ maxHeight = 400, fillContainer = false }: Heal
     },
     blockquote: {
       backgroundColor: isDark ? '#2C2C2E' : '#F2F2F7',
-      borderLeftColor: '#007AFF',
+      borderLeftColor: accentColor,
       borderLeftWidth: 3,
       paddingLeft: 12,
       paddingVertical: 8,
@@ -250,7 +251,7 @@ export function HealthCoachChat({ maxHeight = 400, fillContainer = false }: Heal
       fontSize: 13,
     },
     link: {
-      color: '#007AFF',
+      color: accentColor,
       textDecorationLine: 'underline' as const,
     },
     hr: {
@@ -273,17 +274,17 @@ export function HealthCoachChat({ maxHeight = 400, fillContainer = false }: Heal
       >
         {!isUser && (
           <View className="flex-row items-center mb-1 ml-1">
-            <View className="w-5 h-5 rounded-full bg-primary/20 items-center justify-center mr-1.5">
-              <Ionicons name="sparkles" size={10} color="#007AFF" />
+            <View className="w-6 h-6 rounded-xl bg-primary/20 dark:bg-primary-dark/25 items-center justify-center mr-1.5">
+              <Ionicons name="sparkles" size={10} color={accentColor} />
             </View>
             <Text className="text-[11px] text-[#8E8E93] font-medium">AI Coach</Text>
           </View>
         )}
         <View
-          className={`px-4 py-3 rounded-2xl ${
+            className={`px-4 py-3 rounded-2xl ${
             isUser
-              ? 'bg-primary rounded-br-md'
-              : 'bg-[#E5E5EA] dark:bg-[#2C2C2E] rounded-bl-md'
+              ? 'bg-primary dark:bg-primary-dark rounded-br-md'
+              : 'bg-[#E5E5EA] dark:bg-[#262626] rounded-bl-md'
           }`}
           style={!isUser ? {
             shadowColor: '#000',
@@ -320,15 +321,15 @@ export function HealthCoachChat({ maxHeight = 400, fillContainer = false }: Heal
       className="flex-1"
       keyboardVerticalOffset={Platform.OS === 'ios' ? 190 : 20}
     >
-      <View className="bg-white dark:bg-[#1C1C1E] rounded-2xl overflow-hidden flex-1" style={containerStyle}>
+      <View className="bg-white dark:bg-[#141414] rounded-2xl overflow-hidden flex-1" style={containerStyle}>
         {/* Header */}
-        <View className="flex-row items-center justify-between px-4 py-3 border-b border-borderLight dark:border-[#38383A]">
+        <View className="flex-row items-center justify-between px-4 py-3 border-b border-borderLight dark:border-[#333333]">
           <View className="flex-row items-center">
             <Animated.View
               style={pulseStyle}
               className="w-9 h-9 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 items-center justify-center mr-2.5"
             >
-              <Ionicons name="chatbubbles" size={18} color="#007AFF" />
+              <Ionicons name="chatbubbles" size={18} color={accentColor} />
             </Animated.View>
             <View>
               <Text className="text-[16px] font-semibold text-black dark:text-white">
@@ -379,9 +380,9 @@ export function HealthCoachChat({ maxHeight = 400, fillContainer = false }: Heal
               <View className="items-center mb-6">
                 <Animated.View
                   entering={ZoomIn.delay(300).springify()}
-                  className="w-16 h-16 rounded-full bg-primary/10 items-center justify-center mb-3"
+                  className="w-20 h-20 rounded-2xl bg-primary/10 dark:bg-primary-dark/15 items-center justify-center mb-3"
                 >
-                  <Ionicons name="fitness" size={32} color="#007AFF" />
+                  <Ionicons name="fitness" size={32} color={accentColor} />
                 </Animated.View>
                 <Text className="text-[15px] font-medium text-black dark:text-white mb-1">
                   How can I help you today?
@@ -424,7 +425,7 @@ export function HealthCoachChat({ maxHeight = 400, fillContainer = false }: Heal
                   entering={SlideInRight.springify()}
                   className="mb-3 max-w-[88%] self-end"
                 >
-                  <View className="px-4 py-3 rounded-2xl bg-primary rounded-br-md">
+                  <View className="px-4 py-3 rounded-2xl rounded-br-md bg-primary dark:bg-primary-dark">
                     <Text className="text-[15px] text-white leading-[22px]">
                       {pendingMessage}
                     </Text>
@@ -439,8 +440,8 @@ export function HealthCoachChat({ maxHeight = 400, fillContainer = false }: Heal
                   className="self-start mb-3"
                 >
                   <View className="flex-row items-center mb-1 ml-1">
-                    <View className="w-5 h-5 rounded-full bg-primary/20 items-center justify-center mr-1.5">
-                      <Ionicons name="sparkles" size={10} color="#007AFF" />
+                    <View className="w-6 h-6 rounded-xl bg-primary/20 dark:bg-primary-dark/25 items-center justify-center mr-1.5">
+                      <Ionicons name="sparkles" size={10} color={accentColor} />
                     </View>
                     <Text className="text-[11px] text-[#8E8E93] font-medium">AI Coach</Text>
                   </View>
@@ -507,11 +508,11 @@ export function HealthCoachChat({ maxHeight = 400, fillContainer = false }: Heal
               disabled={!inputText.trim() || isAsking}
               className={`w-10 h-10 rounded-full items-center justify-center ${
                 inputText.trim() && !isAsking
-                  ? 'bg-primary'
-                  : 'bg-[#E5E5EA] dark:bg-[#38383A]'
+                  ? 'bg-primary dark:bg-primary-dark'
+                  : 'bg-[#E5E5EA] dark:bg-[#262626]'
               }`}
               style={inputText.trim() && !isAsking ? {
-                shadowColor: '#007AFF',
+                shadowColor: accentColor,
                 shadowOffset: { width: 0, height: 2 },
                 shadowOpacity: 0.3,
                 shadowRadius: 4,

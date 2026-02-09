@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, ActivityIndicator, Alert, Platform, TextInput } from 'react-native';
+import { View, Text, ScrollView, ActivityIndicator, Alert, Platform, TextInput, useColorScheme } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeInDown, FadeIn } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
+import { SportyScreenHeader } from '@/components/layout/SportyScreenHeader';
 import { TicketHistory } from '@/components/tickets';
 import { useTickets } from '@/lib/tickets';
 import type { TicketWithDuel } from '@/types/health';
@@ -82,28 +83,24 @@ export default function TicketsScreen() {
     }
   };
 
+  const accentColor = useColorScheme() === 'dark' ? '#d6fe51' : '#16a34a';
+
   if (isLoading) {
     return (
-      <SafeAreaView className="flex-1 bg-[#F2F2F7] dark:bg-black items-center justify-center">
-        <ActivityIndicator size="large" color="#007AFF" />
-        <Text className="text-[15px] text-[#8E8E93] mt-4">Loading tickets...</Text>
+      <SafeAreaView className="flex-1 bg-black items-center justify-center">
+        <ActivityIndicator size="large" color={accentColor} />
+        <Text className="text-[15px] text-white/60 mt-4">Loading tickets...</Text>
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F2F2F7] dark:bg-black" edges={['top']}>
+    <SafeAreaView className="flex-1 bg-black" edges={['top']}>
       <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 100 }}>
-        {/* Header */}
-        <Animated.View
-          entering={FadeIn.duration(300)}
-          className="px-4 pt-1 pb-2 bg-[#F2F2F7] dark:bg-black"
-        >
-          <Text className="text-[28px] font-bold text-black dark:text-white">Tickets</Text>
-          <Text className="text-[13px] text-[#8E8E93]">
-            Earn tickets by winning duels
-          </Text>
-        </Animated.View>
+        <SportyScreenHeader
+          title="Tickets"
+          subtitle="Earn tickets by winning duels"
+        />
 
         {/* Opponent Context - Only when in active duel */}
         {activeDuel && opponent && (
@@ -113,14 +110,14 @@ export default function TicketsScreen() {
           >
             <Card>
               <View className="flex-row items-center">
-                <View className="w-8 h-8 rounded-full bg-primary/15 items-center justify-center mr-2">
-                  <Ionicons name="flash" size={16} color="#007AFF" />
+                <View className="w-8 h-8 rounded-full bg-primary-dark/20 items-center justify-center mr-2">
+                  <Ionicons name="flash" size={16} color={accentColor} />
                 </View>
                 <View className="flex-1">
-                  <Text className="text-[13px] font-medium text-black dark:text-white">
+                  <Text className="text-[13px] font-medium text-white">
                     Dueling with {opponent.displayName}
                   </Text>
-                  <Text className="text-[11px] text-[#8E8E93]">
+                  <Text className="text-[11px] text-white/50">
                     Use tickets to request rewards
                   </Text>
                 </View>
@@ -137,13 +134,13 @@ export default function TicketsScreen() {
           >
             <Card>
               <View className="items-center py-3">
-                <View className="w-12 h-12 rounded-full bg-surface dark:bg-[#1C1C1E] items-center justify-center mb-2">
-                  <Ionicons name="ticket-outline" size={24} color="#8E8E93" />
+                <View className="w-12 h-12 rounded-full bg-white/10 items-center justify-center mb-2">
+                  <Ionicons name="ticket-outline" size={24} color="rgba(255,255,255,0.5)" />
                 </View>
-                <Text className="text-[18px] font-bold text-black dark:text-white mb-1">
+                <Text className="text-[18px] font-bold text-white mb-1">
                   No Active Duel
                 </Text>
-                <Text className="text-[13px] text-[#8E8E93] text-center">
+                <Text className="text-[13px] text-white/50 text-center">
                   Start a duel with a friend to earn tickets!
                 </Text>
               </View>
@@ -161,11 +158,11 @@ export default function TicketsScreen() {
               <Text className="text-[11px] font-medium text-[#8E8E93] mb-1">
                 {activeDuel ? 'Available Tickets' : 'Total Tickets'}
               </Text>
-              <Text className="text-[48px] font-bold text-primary">
+              <Text className="text-[48px] font-bold text-primary-dark">
                 {activeDuel ? availableForCurrentDuel.length : stats.availableTickets}
               </Text>
               {stats.redeemedTickets > 0 && (
-                <Text className="text-[11px] text-[#8E8E93]">
+                <Text className="text-[11px] text-white/50">
                   {stats.redeemedTickets} redeemed lifetime
                 </Text>
               )}
@@ -191,16 +188,16 @@ export default function TicketsScreen() {
             className="px-4 mb-2"
           >
             <Card>
-              <Text className="text-[15px] font-semibold text-black dark:text-white mb-1">
+                <Text className="text-[15px] font-semibold text-white mb-1">
                 Add a Note (Optional)
               </Text>
-              <Text className="text-[11px] text-[#8E8E93] mb-2">
+              <Text className="text-[11px] text-white/50 mb-2">
                 What would you like to request?
               </Text>
               <TextInput
-                className="bg-surface dark:bg-[#2C2C2E] p-2 rounded-lg text-black dark:text-white mb-2 text-[13px]"
+                className="bg-white/10 p-2 rounded-lg text-white mb-2 text-[13px]"
                 placeholder="e.g., Cook dinner, Back massage..."
-                placeholderTextColor="#8E8E93"
+                placeholderTextColor="rgba(255,255,255,0.5)"
                 value={noteInput}
                 onChangeText={setNoteInput}
                 autoFocus
@@ -239,7 +236,7 @@ export default function TicketsScreen() {
             className="px-4 mb-2"
           >
             <Card>
-              <Text className="text-[15px] font-semibold text-black dark:text-white mb-2">
+                <Text className="text-[15px] font-semibold text-white mb-2">
                 Stats
               </Text>
 
@@ -248,31 +245,31 @@ export default function TicketsScreen() {
                   <Text className="text-[22px] font-bold text-success">
                     {stats.earnedThisWeek}
                   </Text>
-                  <Text className="text-[10px] text-[#8E8E93]">
+                  <Text className="text-[10px] text-white/50">
                     This Week
                   </Text>
                 </View>
-                <View className="w-px h-10 bg-borderLight dark:bg-[#38383A]" />
+                <View className="w-px h-10 bg-white/20" />
                 <View className="items-center">
                   <Text className="text-[22px] font-bold text-primary">
                     {stats.earnedThisMonth}
                   </Text>
-                  <Text className="text-[10px] text-[#8E8E93]">
+                  <Text className="text-[10px] text-white/50">
                     This Month
                   </Text>
                 </View>
-                <View className="w-px h-10 bg-borderLight dark:bg-[#38383A]" />
+                <View className="w-px h-10 bg-white/20" />
                 <View className="items-center">
                   <Text className="text-[22px] font-bold text-warning">
                     {stats.totalTickets}
                   </Text>
-                  <Text className="text-[10px] text-[#8E8E93]">
+                  <Text className="text-[10px] text-white/50">
                     Lifetime
                   </Text>
                 </View>
               </View>
 
-              <View className="border-t border-borderLight dark:border-[#38383A] pt-2">
+              <View className="border-t border-white/10 pt-2">
                 <View className="flex-row justify-around">
                   <View className="items-center">
                     <View className="w-6 h-6 rounded-full bg-amber-500/15 items-center justify-center mb-1">
@@ -281,7 +278,7 @@ export default function TicketsScreen() {
                     <Text className="text-[17px] font-bold text-amber-500">
                       {stats.dailyWins}
                     </Text>
-                    <Text className="text-[9px] text-[#8E8E93]">
+                    <Text className="text-[9px] text-white/50">
                       Daily Wins
                     </Text>
                   </View>
@@ -292,7 +289,7 @@ export default function TicketsScreen() {
                     <Text className="text-[17px] font-bold text-purple-500">
                       {stats.weeklyWins}
                     </Text>
-                    <Text className="text-[9px] text-[#8E8E93]">
+                    <Text className="text-[9px] text-white/50">
                       Weekly Wins
                     </Text>
                   </View>
@@ -303,7 +300,7 @@ export default function TicketsScreen() {
                     <Text className="text-[17px] font-bold text-orange-500">
                       {stats.streakBonuses}
                     </Text>
-                    <Text className="text-[9px] text-[#8E8E93]">
+                    <Text className="text-[9px] text-white/50">
                       Streak Bonus
                     </Text>
                   </View>
@@ -311,8 +308,8 @@ export default function TicketsScreen() {
               </View>
 
               {activeDuel && (
-                <View className="border-t border-borderLight dark:border-[#38383A] pt-2 mt-2">
-                  <Text className="text-[11px] font-medium text-[#8E8E93] mb-2 text-center">
+                <View className="border-t border-white/10 pt-2 mt-2">
+                  <Text className="text-[11px] font-medium text-white/50 mb-2 text-center">
                     Current Duel
                   </Text>
                   <View className="flex-row justify-around">
@@ -320,7 +317,7 @@ export default function TicketsScreen() {
                       <Text className="text-[17px] font-bold text-primary">
                         {stats.currentDuelTickets}
                       </Text>
-                      <Text className="text-[9px] text-[#8E8E93]">
+                      <Text className="text-[9px] text-white/50">
                         Earned
                       </Text>
                     </View>
@@ -328,7 +325,7 @@ export default function TicketsScreen() {
                       <Text className="text-[17px] font-bold text-success">
                         {stats.currentDuelRedeemed}
                       </Text>
-                      <Text className="text-[9px] text-[#8E8E93]">
+                      <Text className="text-[9px] text-white/50">
                         Used
                       </Text>
                     </View>
@@ -346,7 +343,7 @@ export default function TicketsScreen() {
             className="px-4 mb-2"
           >
             <Card>
-              <Text className="text-[15px] font-semibold text-black dark:text-white mb-2">
+                <Text className="text-[15px] font-semibold text-white mb-2">
                 Ticket History
               </Text>
               <TicketHistory tickets={tickets} onUseTicket={handleUseTicket} />
@@ -360,7 +357,7 @@ export default function TicketsScreen() {
           className="px-4 mb-2"
         >
           <Card>
-            <Text className="text-[15px] font-semibold text-black dark:text-white mb-2">
+                <Text className="text-[15px] font-semibold text-white mb-2">
               How to Earn Tickets
             </Text>
 
@@ -370,10 +367,10 @@ export default function TicketsScreen() {
                   <Ionicons name="trophy" size={14} color="#F59E0B" />
                 </View>
                 <View className="flex-1">
-                  <Text className="text-[13px] font-medium text-black dark:text-white">
+                  <Text className="text-[13px] font-medium text-white">
                     Win Daily Duels
                   </Text>
-                  <Text className="text-[11px] text-[#8E8E93]">
+                  <Text className="text-[11px] text-white/50">
                     Beat your opponent's daily score
                   </Text>
                 </View>
@@ -384,10 +381,10 @@ export default function TicketsScreen() {
                   <Ionicons name="calendar" size={14} color="#A855F7" />
                 </View>
                 <View className="flex-1">
-                  <Text className="text-[13px] font-medium text-black dark:text-white">
+                  <Text className="text-[13px] font-medium text-white">
                     Win Weekly
                   </Text>
-                  <Text className="text-[11px] text-[#8E8E93]">
+                  <Text className="text-[11px] text-white/50">
                     Most daily wins earns a bonus
                   </Text>
                 </View>
@@ -398,18 +395,18 @@ export default function TicketsScreen() {
                   <Ionicons name="flame" size={14} color="#F97316" />
                 </View>
                 <View className="flex-1">
-                  <Text className="text-[13px] font-medium text-black dark:text-white">
+                  <Text className="text-[13px] font-medium text-white">
                     Win Streaks
                   </Text>
-                  <Text className="text-[11px] text-[#8E8E93]">
+                  <Text className="text-[11px] text-white/50">
                     7 day streak earns a bonus
                   </Text>
                 </View>
               </View>
             </View>
 
-            <View className="bg-surface dark:bg-[#2C2C2E] p-2 rounded-lg mt-2">
-              <Text className="text-[10px] text-[#8E8E93] text-center">
+            <View className="bg-white/10 p-2 rounded-lg mt-2">
+              <Text className="text-[10px] text-white/50 text-center">
                 Tickets valid for 365 days
               </Text>
             </View>

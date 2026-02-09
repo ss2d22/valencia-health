@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeInDown, FadeIn } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { Card } from '@/components/ui/Card';
+import { SportyScreenHeader } from '@/components/layout/SportyScreenHeader';
 import { useAuth } from '@/lib/supabase/AuthProvider';
 import { supabase } from '@/lib/supabase/client';
 import {
@@ -107,21 +108,21 @@ export default function HistoryScreen() {
   };
 
   const getHeatmapColor = (scores: DailyScores | null): string => {
-    if (!scores) return 'bg-[#F2F2F7] dark:bg-[#2C2C2E]';
+    if (!scores) return 'bg-white/10';
 
     const total = scores.totalScore;
     if (total >= 250) return 'bg-success';
     if (total >= 200) return 'bg-success/80';
     if (total >= 150) return 'bg-warning/70';
     if (total >= 100) return 'bg-warning/40';
-    return 'bg-[#E5E5EA] dark:bg-[#3A3A3C]';
+    return 'bg-white/15';
   };
 
   if (isLoading) {
     return (
-      <SafeAreaView className="flex-1 bg-[#F2F2F7] dark:bg-black items-center justify-center">
-        <ActivityIndicator size="large" color="#007AFF" />
-        <Text className="text-[15px] text-[#8E8E93] mt-4">Loading history...</Text>
+      <SafeAreaView className="flex-1 bg-black items-center justify-center">
+        <ActivityIndicator size="large" color="#d6fe51" />
+        <Text className="text-[15px] text-white/60 mt-4">Loading history...</Text>
       </SafeAreaView>
     );
   }
@@ -147,17 +148,12 @@ export default function HistoryScreen() {
     : null;
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F2F2F7] dark:bg-black" edges={['top']}>
+    <SafeAreaView className="flex-1 bg-black" edges={['top']}>
       <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 100 }}>
-        <Animated.View
-          entering={FadeIn.duration(300)}
-          className="px-4 pt-1 pb-2 bg-[#F2F2F7] dark:bg-black"
-        >
-          <Text className="text-[28px] font-bold text-black dark:text-white">History</Text>
-          <Text className="text-[13px] text-[#8E8E93]">
-            Your past performance
-          </Text>
-        </Animated.View>
+        <SportyScreenHeader
+          title="History"
+          subtitle="Your past performance"
+        />
 
         <Animated.View
           entering={FadeInDown.delay(100).springify()}
@@ -167,18 +163,18 @@ export default function HistoryScreen() {
             <View className="flex-row items-center justify-between">
               <TouchableOpacity
                 onPress={goToPreviousMonth}
-                className="w-10 h-10 items-center justify-center rounded-lg bg-surface dark:bg-[#2C2C2E]"
+                className="w-10 h-10 items-center justify-center rounded-2xl bg-white/10"
               >
-                <Ionicons name="chevron-back" size={20} color="#007AFF" />
+                <Ionicons name="chevron-back" size={20} color="#d6fe51" />
               </TouchableOpacity>
-              <Text className="text-[17px] font-semibold text-black dark:text-white">
+              <Text className="text-[17px] font-semibold text-white">
                 {format(currentMonth, 'MMMM yyyy')}
               </Text>
               <TouchableOpacity
                 onPress={goToNextMonth}
-                className="w-10 h-10 items-center justify-center rounded-lg bg-surface dark:bg-[#2C2C2E]"
+                className="w-10 h-10 items-center justify-center rounded-2xl bg-white/10"
               >
-                <Ionicons name="chevron-forward" size={20} color="#007AFF" />
+                <Ionicons name="chevron-forward" size={20} color="#d6fe51" />
               </TouchableOpacity>
             </View>
           </Card>
@@ -189,7 +185,7 @@ export default function HistoryScreen() {
           className="px-4 mb-2"
         >
           <Card>
-            <Text className="text-[15px] font-semibold text-black dark:text-white mb-2">
+            <Text className="text-[15px] font-semibold text-white mb-2">
               Activity Calendar
             </Text>
 
@@ -197,7 +193,7 @@ export default function HistoryScreen() {
             <View className="flex-row justify-around mb-2">
               {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, i) => (
                 <View key={i} className="w-10 items-center">
-                  <Text className="text-[11px] font-medium text-[#8E8E93]">
+                  <Text className="text-[11px] font-medium text-white/50">
                     {day}
                   </Text>
                 </View>
@@ -218,7 +214,7 @@ export default function HistoryScreen() {
                         onPress={() => handleDayPress(dayData)}
                         className={`w-10 h-10 items-center justify-center rounded-lg ${
                           isSelected
-                            ? 'border-2 border-primary'
+                            ? 'border-2 border-primary-dark'
                             : ''
                         } ${
                           isCurrentMonth ? getHeatmapColor(dayData.scores) : 'bg-transparent'
@@ -230,8 +226,8 @@ export default function HistoryScreen() {
                             isCurrentMonth
                               ? hasData
                                 ? 'text-white font-semibold'
-                                : 'text-[#8E8E93]'
-                              : 'text-[#C7C7CC] dark:text-[#48484A]'
+                                : 'text-white/50'
+                              : 'text-white/30'
                           }`}
                         >
                           {format(dayData.date, 'd')}
@@ -243,14 +239,14 @@ export default function HistoryScreen() {
               ))}
             </View>
 
-            <View className="flex-row items-center justify-center mt-4 pt-4 border-t border-borderLight dark:border-[#38383A]">
-              <Text className="text-[11px] text-[#8E8E93] mr-2">Less</Text>
-              <View className="w-4 h-4 bg-[#E5E5EA] dark:bg-[#3A3A3C] rounded mr-1" />
+            <View className="flex-row items-center justify-center mt-4 pt-4 border-t border-white/10">
+              <Text className="text-[11px] text-white/50 mr-2">Less</Text>
+              <View className="w-4 h-4 bg-white/15 rounded mr-1" />
               <View className="w-4 h-4 bg-warning/40 rounded mr-1" />
               <View className="w-4 h-4 bg-warning/70 rounded mr-1" />
               <View className="w-4 h-4 bg-success/80 rounded mr-1" />
               <View className="w-4 h-4 bg-success rounded mr-2" />
-              <Text className="text-[11px] text-[#8E8E93]">More</Text>
+              <Text className="text-[11px] text-white/50">More</Text>
             </View>
           </Card>
         </Animated.View>
@@ -261,7 +257,7 @@ export default function HistoryScreen() {
             className="px-4 mb-2"
           >
             <Card>
-              <Text className="text-[15px] font-semibold text-black dark:text-white mb-2">
+              <Text className="text-[15px] font-semibold text-white mb-2">
                 Month Summary
               </Text>
 
@@ -270,7 +266,7 @@ export default function HistoryScreen() {
                   <Text className="text-[11px] text-[#8E8E93]">
                     Active Days
                   </Text>
-                  <Text className="text-[22px] font-bold text-black dark:text-white">
+                  <Text className="text-[22px] font-bold text-white">
                     {monthStats.totalDays}
                   </Text>
                 </View>
@@ -279,7 +275,7 @@ export default function HistoryScreen() {
                   <Text className="text-[11px] text-[#8E8E93]">
                     Avg Score
                   </Text>
-                  <Text className="text-[22px] font-bold text-black dark:text-white">
+                  <Text className="text-[22px] font-bold text-white">
                     {monthStats.avgScore}
                   </Text>
                 </View>
@@ -297,7 +293,7 @@ export default function HistoryScreen() {
                   <Text className="text-[11px] text-[#8E8E93]">
                     Total Points
                   </Text>
-                  <Text className="text-[22px] font-bold text-black dark:text-white">
+                  <Text className="text-[22px] font-bold text-white">
                     {monthStats.avgScore * monthStats.totalDays}
                   </Text>
                 </View>
@@ -313,7 +309,7 @@ export default function HistoryScreen() {
           >
             <Card>
               <View className="flex-row items-center justify-between mb-2">
-                <Text className="text-[15px] font-semibold text-black dark:text-white">
+                <Text className="text-[15px] font-semibold text-white">
                   {format(selectedDay, 'EEEE, MMM d')}
                 </Text>
                 <TouchableOpacity
@@ -321,25 +317,25 @@ export default function HistoryScreen() {
                     setSelectedDay(null);
                     setSelectedDayScores(null);
                   }}
-                  className="w-6 h-6 items-center justify-center rounded-full bg-surface dark:bg-[#2C2C2E]"
+                  className="w-6 h-6 items-center justify-center rounded-full bg-white/10"
                 >
-                  <Ionicons name="close" size={14} color="#8E8E93" />
+                  <Ionicons name="close" size={14} color="rgba(255,255,255,0.5)" />
                 </TouchableOpacity>
               </View>
 
-              <View className="flex-row items-center justify-between py-2 border-b border-borderLight dark:border-[#38383A]">
-                <Text className="text-[13px] text-[#8E8E93]">
+              <View className="flex-row items-center justify-between py-2 border-b border-white/10">
+                <Text className="text-[13px] text-white/50">
                   Total Score
                 </Text>
-                <Text className="text-[22px] font-bold text-primary">
+                <Text className="text-[22px] font-bold text-primary-dark">
                   {selectedDayScores.totalScore}
                 </Text>
               </View>
 
-              <View className="flex-row items-center justify-between py-2 border-b border-borderLight dark:border-[#38383A]">
+              <View className="flex-row items-center justify-between py-2 border-b border-white/10">
                 <View className="flex-row items-center">
                   <View className="w-2 h-2 rounded-full bg-move mr-2" />
-                  <Text className="text-[13px] text-black dark:text-white">
+                  <Text className="text-[13px] text-white">
                     Move
                   </Text>
                 </View>
@@ -348,10 +344,10 @@ export default function HistoryScreen() {
                 </Text>
               </View>
 
-              <View className="flex-row items-center justify-between py-2 border-b border-borderLight dark:border-[#38383A]">
+              <View className="flex-row items-center justify-between py-2 border-b border-white/10">
                 <View className="flex-row items-center">
                   <View className="w-2 h-2 rounded-full bg-train mr-2" />
-                  <Text className="text-[13px] text-black dark:text-white">
+                  <Text className="text-[13px] text-white">
                     Train
                   </Text>
                 </View>
@@ -363,7 +359,7 @@ export default function HistoryScreen() {
               <View className="flex-row items-center justify-between py-2">
                 <View className="flex-row items-center">
                   <View className="w-2 h-2 rounded-full bg-recover mr-2" />
-                  <Text className="text-[13px] text-black dark:text-white">
+                  <Text className="text-[13px] text-white">
                     Recover
                   </Text>
                 </View>

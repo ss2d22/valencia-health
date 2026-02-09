@@ -1,4 +1,4 @@
-package com.valencia.health
+package com.getfit.app
 
 import android.app.Application
 import android.content.res.Configuration

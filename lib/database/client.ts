@@ -1,6 +1,7 @@
 import * as SQLite from 'expo-sqlite';
 import { CREATE_TABLES, DROP_ALL_TABLES, INITIAL_METADATA, SCHEMA_VERSION } from './schema';
 import type { DailySummary, WorkoutSummary } from '@/types/health';
+import { Platform } from 'react-native';
 
 class DatabaseClient {
   private db: SQLite.SQLiteDatabase | null = null;
@@ -11,7 +12,16 @@ class DatabaseClient {
       return;
     }
 
+    // 🟡 Web: skip SQLite entirely
+    if (Platform.OS === 'web') {
+      console.log('SQLite disabled on web');
+      this.isInitialized = true;
+      return;
+    }
+
     try {
+      const SQLite = await import('expo-sqlite');
+
       this.db = await SQLite.openDatabaseAsync('valencia-health.db');
 
       await this.db.execAsync(CREATE_TABLES);

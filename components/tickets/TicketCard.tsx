@@ -32,7 +32,7 @@ export function TicketCard({ ticket, onUse, showOpponent = false }: TicketCardPr
 
   return (
     <View
-      className={`p-4 rounded-xl ${
+      className={`p-4 rounded-2xl ${
         isRedeemed
           ? 'bg-surface dark:bg-[#2C2C2E]'
           : isExpired
@@ -110,7 +110,7 @@ export function TicketCard({ ticket, onUse, showOpponent = false }: TicketCardPr
         {!isRedeemed && !isExpired && onUse && (
           <TouchableOpacity
             onPress={() => onUse(ticket)}
-            className="bg-primary px-4 py-2 rounded-lg ml-3"
+            className="bg-primary dark:bg-primary-dark px-4 py-2.5 rounded-2xl ml-3"
           >
             <Text className="text-white font-semibold text-[13px]">Use</Text>
           </TouchableOpacity>

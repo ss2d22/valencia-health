@@ -28,9 +28,9 @@ export function Card({
   const pressed = useSharedValue(0);
 
   const animatedStyle = useAnimatedStyle(() => {
-    const scale = interpolate(pressed.value, [0, 1], [1, 0.98]);
-    const shadowOpacity = interpolate(pressed.value, [0, 1], [0.06, 0.02]);
-    const shadowRadius = interpolate(pressed.value, [0, 1], [6, 2]);
+    const scale = interpolate(pressed.value, [0, 1], [1, 0.97]);
+    const shadowOpacity = interpolate(pressed.value, [0, 1], [0.08, 0.03]);
+    const shadowRadius = interpolate(pressed.value, [0, 1], [8, 3]);
 
     return {
       transform: [{ scale }],
@@ -52,11 +52,11 @@ export function Card({
     }
   };
 
-  const variantClasses = {
-    elevated: 'bg-white dark:bg-[#1C1C1E]',
+  const   variantClasses = {
+    elevated: 'bg-white dark:bg-[#0f0f0f] border border-transparent dark:border-primary-dark/25',
     plain: 'bg-transparent',
-    inset: 'bg-surface dark:bg-[#2C2C2E]',
-    grouped: 'bg-white dark:bg-[#1C1C1E]',
+    inset: 'bg-surface dark:bg-[#141414]',
+    grouped: 'bg-white dark:bg-[#0f0f0f] border border-transparent dark:border-primary-dark/25',
   };
 
   const paddingClass = noPadding ? '' : 'p-4';
@@ -64,7 +64,7 @@ export function Card({
 
   return (
     <Component
-      className={`rounded-xl ${paddingClass} ${variantClasses[variant]} ${className}`}
+      className={`rounded-2xl overflow-hidden ${paddingClass} ${variantClasses[variant]} ${className}`}
       style={[
         variant === 'elevated' && styles.elevatedShadow,
         onPress ? animatedStyle : undefined,
@@ -81,9 +81,9 @@ export function Card({
 const styles = StyleSheet.create({
   elevatedShadow: {
     shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.06,
-    shadowRadius: 6,
-    elevation: 3,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 4,
   },
 });

@@ -78,45 +78,45 @@ export interface Theme {
   };
 }
 
-// iOS System Colors - Light Theme
+// GetFit Light Theme - fresh, energetic fitness aesthetic
 export const lightTheme: Theme = {
   colors: {
-    // iOS Blue as primary
-    primary: '#007AFF',
-    primaryLight: '#5AC8FA',
-    primaryDark: '#0051A8',
-    secondary: '#5856D6',
-    accent: '#FF9500',
+    // Primary - vibrant fitness green
+    primary: '#16a34a',
+    primaryLight: '#22c55e',
+    primaryDark: '#15803d',
+    secondary: '#0d9488',
+    accent: '#16a34a',
 
-    // Health ring colors (iOS system colors)
-    move: '#FF3B30',      // System Red
-    moveLight: '#FF6961',
-    moveDark: '#C41E1E',
-    train: '#34C759',     // System Green
-    trainLight: '#6DD58C',
-    trainDark: '#248A3D',
-    recover: '#007AFF',   // System Blue
-    recoverLight: '#5AC8FA',
-    recoverDark: '#0051A8',
+    // Health ring colors
+    move: '#ef4444',
+    moveLight: '#f87171',
+    moveDark: '#dc2626',
+    train: '#16a34a',
+    trainLight: '#22c55e',
+    trainDark: '#15803d',
+    recover: '#0ea5e9',
+    recoverLight: '#38bdf8',
+    recoverDark: '#0284c7',
 
-    // iOS backgrounds
+    // Light backgrounds
     background: '#FFFFFF',
-    surface: '#F2F2F7',           // System Gray 6
+    surface: '#F5F7F4',
     surfaceElevated: '#FFFFFF',
-    border: '#C6C6C8',            // System Gray 4
-    borderLight: '#E5E5EA',       // System Gray 5
+    border: '#d1d5db',
+    borderLight: '#e5e7eb',
 
-    // iOS text colors
-    text: '#000000',
-    textSecondary: '#3C3C4399',   // Secondary Label (60% opacity)
-    textMuted: '#3C3C434D',       // Tertiary Label (30% opacity)
+    // Text colors
+    text: '#0f172a',
+    textSecondary: 'rgba(15, 23, 42, 0.7)',
+    textMuted: 'rgba(15, 23, 42, 0.5)',
     textInverse: '#FFFFFF',
 
-    // iOS status colors
-    success: '#34C759',
-    danger: '#FF3B30',
-    warning: '#FF9500',
-    info: '#007AFF',
+    // Status colors
+    success: '#16a34a',
+    danger: '#ef4444',
+    warning: '#f59e0b',
+    info: '#0ea5e9',
   },
 
   spacing: {
@@ -179,29 +179,29 @@ export const lightTheme: Theme = {
   },
 };
 
-// iOS System Colors - Dark Theme
+// GetFit Dark Theme - black, white, #d6fe51 (lime accent)
 export const darkTheme: Theme = {
   ...lightTheme,
   colors: {
     ...lightTheme.colors,
-    // Slightly brighter for dark mode
-    primary: '#0A84FF',
-    primaryLight: '#64D2FF',
-    primaryDark: '#0066CC',
-    secondary: '#5E5CE6',
-    accent: '#FF9F0A',
+    // Lime accent for dark mode
+    primary: '#d6fe51',
+    primaryLight: '#e8ff8a',
+    primaryDark: '#b8e03d',
+    secondary: '#d6fe51',
+    accent: '#d6fe51',
 
-    // iOS dark backgrounds
+    // Dark backgrounds
     background: '#000000',
-    surface: '#1C1C1E',           // Elevated Surface
-    surfaceElevated: '#2C2C2E',   // Higher elevation
-    border: '#38383A',
-    borderLight: '#48484A',
+    surface: '#0a0a0a',
+    surfaceElevated: '#141414',
+    border: '#262626',
+    borderLight: '#333333',
 
-    // iOS dark text colors
+    // Dark text colors
     text: '#FFFFFF',
-    textSecondary: '#EBEBF599',   // Secondary Label (60% opacity)
-    textMuted: '#EBEBF54D',       // Tertiary Label (30% opacity)
+    textSecondary: 'rgba(255, 255, 255, 0.7)',
+    textMuted: 'rgba(255, 255, 255, 0.5)',
     textInverse: '#000000',
   },
 };

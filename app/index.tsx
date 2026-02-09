@@ -1,16 +1,20 @@
+import { useEffect } from 'react';
 import { Redirect } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { useAuth } from '@/lib/supabase/AuthProvider';
-import { View, ActivityIndicator } from 'react-native';
+import { View } from 'react-native';
 
 export default function Index() {
   const { user, isLoading } = useAuth();
 
+  useEffect(() => {
+    if (!isLoading) {
+      SplashScreen.hideAsync();
+    }
+  }, [isLoading]);
+
   if (isLoading) {
-    return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <ActivityIndicator size="large" />
-      </View>
-    );
+    return <View style={{ flex: 1 }} />;
   }
 
   if (user) {

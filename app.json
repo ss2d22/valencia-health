@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Valencia Health",
-    "slug": "valencia-health",
+    "name": "GetFit",
+    "slug": "getfit",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,14 +10,14 @@
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#000000"
     },
     "assetBundlePatterns": [
       "**/*"
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.valencia.health",
+      "bundleIdentifier": "com.getfit.app",
       "infoPlist": {
         "UIBackgroundModes": ["fetch", "processing"]
       }
@@ -25,15 +25,15 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#000000"
       },
-      "package": "com.valencia.health",
+      "package": "com.getfit.app",
       "minSdkVersion": 26
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "scheme": "valencia-health",
+    "scheme": "getfit",
     "plugins": [
       "expo-router",
       "expo-secure-store",

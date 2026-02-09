@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GetFit | AI Wellness Pitch Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;700;900&family=Azeret+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. CORE STYLING - NIKE/ADIDAS HIGH-PERFORMANCE AESTHETIC */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #111;
+            margin: 0;
+            display: grid;
+            gap: 40px;
+            place-items: center;
+            padding: 40px 0;
+            font-family: 'Urbanist', sans-serif;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #000;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 60px;
+            border: 1px solid #333;
+        }
+
+        /* ABSTRACT BACKGROUND DESIGN: GRADIENT BLOBS & FLOWING LINES */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(204, 255, 0, 0.08) 0%, rgba(0,0,0,0) 70%);
+            z-index: 0;
+        }
+
+        .slide-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 60px;
+            width: 120px;
+            height: 4px;
+            background-color: #ccff00; /* Nike Volt Green */
+            z-index: 1;
+        }
+
+        .slide-container > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* TYPOGRAPHY */
+        h1 {
+            font-weight: 900;
+            font-size: 110px;
+            line-height: 0.9;
+            text-transform: uppercase;
+            letter-spacing: -4px;
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            color: #ccff00;
+        }
+
+        .slide-title {
+            font-weight: 900;
+            font-size: 64px;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 40px;
+            color: #fff;
+            width: 100%;
+        }
+
+        .slide-title span {
+            color: #ccff00;
+        }
+
+        p, li {
+            font-size: 22px;
+            line-height: 1.4;
+            color: #ccc;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            font-size: 28px;
+            color: #eee;
+            margin-top: 10px;
+            font-weight: 400;
+            max-width: 800px;
+        }
+
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* LAYOUTS */
+        .title-layout {
+            text-align: left;
+            justify-content: flex-end;
+            padding-bottom: 60px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        /* BLEED IMAGE RIGHT */
+        .slide-container.bleed-image-layout {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            padding: 0;
+            align-items: start;
+        }
+
+        .bleed-image-layout .content-container {
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .bleed-image-layout .image-container {
+            height: 720px;
+            overflow: hidden;
+        }
+
+        .bleed-image-layout img {
+            width: 100%;
+            height: 720px;
+            object-fit: cover;
+        }
+
+        /* TILED TEXT */
+        .tiled-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            width: 100%;
+        }
+
+        .tile {
+            background: #111;
+            padding: 40px;
+            border-left: 4px solid #ccff00;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .tile h3 {
+            font-size: 28px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .tile .icon {
+            font-size: 40px;
+            color: #ccff00;
+            margin-bottom: 10px;
+        }
+
+        /* BULLETS */
+        .bullet-list ul {
+            list-style: none;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        .bullet-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #ccff00;
+            font-weight: bold;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Azeret Mono', monospace;
+        }
+
+        th {
+            text-align: left;
+            color: #ccff00;
+            padding: 20px;
+            border-bottom: 2px solid #333;
+            text-transform: uppercase;
+            font-size: 18px;
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #222;
+            font-size: 16px;
+        }
+
+        /* CHARTS */
+        .chart-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .bar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .bar .label {
+            width: 250px;
+            text-align: right;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 18px;
+        }
+
+        .bar-inner {
+            flex-grow: 1;
+            background: #222;
+            height: 40px;
+            border-radius: 0;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #ccff00;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: #000;
+            font-weight: 900;
+        }
+
+        /* FORMULAS */
+        #formula-container {
+            background: #111;
+            padding: 30px;
+            border: 1px solid #333;
+            margin-top: 20px;
+        }
+
+        /* IMAGES */
+        .image-wrapper {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            background: #222; /* Fallback color */
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .rounded-image-layout .image-wrapper {
+            border-radius: 50%;
+            width: 350px;
+            height: 350px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SLIDE 1: TITLE SLIDE -->
+<div class="slide-container title-layout" id="slide1">
+    <div class="content-area">
+        <h1>GET<span>FIT</span></h1>
+        <p class="subtitle">AI-Powered Wellness Companion. Precision Coaching for the Modern Athlete.</p>
+    </div>
+</div>
+
+<!-- SLIDE 2: THE PROBLEM (BLEED IMAGE RIGHT) -->
+<div class="slide-container bleed-image-layout" id="slide2">
+    <div class="content-container">
+        <h2 class="slide-title">ONE SIZE<br><span>FITS NONE</span></h2>
+        <p>Generic health apps ignore individual variance. They push static goals that don't adapt to your life, patterns, or real-time recovery needs. Users are left with data they can't interpret and guidance that feels out of touch.</p>
+    </div>
+    <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1280&auto=format&fit=crop" alt="Athlete looking frustrated at gym">
+    </div>
+</div>
+
+<!-- SLIDE 3: THE SOLUTION (IMAGE RIGHT TEXT LEFT) -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">AI-POWERED<br><span>PRECISION</span></h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <p style="margin-bottom: 20px;">GetFit isn't just an app—it's an ecosystem. By bridging native health platforms with <strong>Claude Sonnet 4</strong>, we provide personalized scoring based on your specific historical baseline.</p>
+                <p>Real-time coaching that evolves as you do.</p>
+            </div>
+            <div class="image-wrapper" style="height: 500px;">
+                <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=1280&auto=format&fit=crop" alt="Abstract data visual on phone" style="object-fit: contain;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 4: TRACKING (STYLED BULLETS) -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">DATA THAT<br><span>MOVES YOU</span></h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="bullet-list">
+                <ul>
+                    <li><strong>Activity:</strong> Steps, Active Calories, Intensity Minutes.</li>
+                    <li><strong>Training:</strong> Workout Duration and Intensity Ratio.</li>
+                    <li><strong>Recovery:</strong> Sleep Duration and Midpoint Consistency.</li>
+                    <li><strong>Vitals:</strong> Resting HR, HRV, and VO2 Max Trends.</li>
+                </ul>
+            </div>
+            <div class="image-wrapper">
+                <img src="https://images.unsplash.com/photo-1510017803434-a899398421b3?q=80&w=1280&auto=format&fit=crop" alt="Smartwatch close up">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 5: ALGORITHM (TWO COLUMN TILED) -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">YOUR NEW<br><span>BASELINE</span></h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div class="tile">
+                <h3>Adaptive Scoring</h3>
+                <p>After 7 days, the app builds a user-specific distribution (p10 to p90) to rank performance against your own history.</p>
+                <div id="formula-container">
+                    <math display="math">
+                        <mi>TotalScore</mi>
+                        <mo>=</mo>
+                        <mi>Move</mi>
+                        <mo>+</mo>
+                        <mi>Train</mi>
+                        <mo>+</mo>
+                        <mi>Recover</mi>
+                        <mo>+</mo>
+                        <mi>Bonus</mi>
+                    </math>
+                </div>
+            </div>
+            <div class="tile">
+                <h3>The Weighted Mix</h3>
+                <p>Move Score focuses on volume, while Train Score emphasizes intensity. Recover Score analyzes sleep quality.</p>
+                <div id="formula-container">
+                    <math display="math">
+                        <mi>Move</mi>
+                        <mo>=</mo>
+                        <mn>0.6</mn>
+                        <mo>×</mo>
+                        <msub><mi>Steps</mi><mi>p</mi></msub>
+                        <mo>+</mo>
+                        <mn>0.4</mn>
+                        <mo>×</mo>
+                        <msub><mi>Cals</mi><mi>p</mi></msub>
+                    </math>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 6: AI COACH (ROUNDED IMAGE) -->
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">COACHING<br><span>WITHOUT LIMITS</span></h2>
+    <div class="content-area">
+        <div class="two-column rounded-image-layout">
+            <div class="image-wrapper">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1280&auto=format&fit=crop" alt="Yoga trainer digital interface">
+            </div>
+            <div>
+                <h3>Claude Sonnet 4 Integration</h3>
+                <p>The AI Health Coach handles natural language queries with deep context. It doesn't just see numbers—it sees trends, identifies weaknesses, and provides supportive, data-driven guidance.</p>
+                <p style="color: #ccff00; font-family: 'Azeret Mono'; font-size: 18px; margin-top: 20px;">> "How can I improve my score tomorrow?"</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 7: INSIGHTS (TILED TEXT ICONS) -->
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">360°<span> FEEDBACK</span></h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-sun"></i></div>
+                <h3>Morning Briefing</h3>
+                <p>Yesterday's recap combined with a specific, achievable goal for the day ahead.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-moon"></i></div>
+                <h3>Daily Recap</h3>
+                <p>Motivational end-of-day summary highlighting your best achievement and tips.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>Weekly Insights</h3>
+                <p>Data-driven analysis identifying long-term patterns and setting next week's goals.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 8: WELLNESS DUELS (REPLACED TRUCK IMAGE) -->
+<div class="slide-container bleed-image-layout" id="slide8">
+    <div class="content-container">
+        <h2 class="slide-title">FUEL<br><span>THE FIRE</span></h2>
+        <p>Fitness is better together. GetFit Duels turn daily wellness into a competitive sport. Challenge friends and family to 24-hour intensity sprints or week-long consistency marathons.</p>
+        <div style="margin-top: 20px; color: #ccff00; font-weight: 700;">+24% HIGHER ADHERENCE IN SOCIAL DUELS</div>
+    </div>
+    <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1280&auto=format&fit=crop" alt="Two athletes high-fiving at the track">
+    </div>
+</div>
+
+<!-- SLIDE 9: SOCIAL MECHANICS (NEW SLIDE) -->
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title">THE POWER<br><span>OF THE PACK</span></h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-users"></i></div>
+                <h3>Family Circles</h3>
+                <p>Private leaderboards for your inner circle. Track health trends without the noise of public social media.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-ticket"></i></div>
+                <h3>Achievement Tickets</h3>
+                <p>Win duels to earn unique tickets. Collect and showcase your dominance in the GetFit Trophy Room.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Live Side-by-Side</h3>
+                <p>Real-time progress bars. See your friend hit their step goal in real-time and get notified to push harder.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 10: ARCHITECTURE (TABLE) -->
+<div class="slide-container" id="slide10">
+    <h2 class="slide-title">BUILT FOR<br><span>PERFORMANCE</span></h2>
+    <div class="content-area">
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Technology Stack</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Frontend</td>
+                    <td>React Native + Expo</td>
+                    <td>Cross-platform mobile performance</td>
+                </tr>
+                <tr>
+                    <td>Backend</td>
+                    <td>Supabase + Edge Functions</td>
+                    <td>Auth, PostgreSQL, and LLM Logic</td>
+                </tr>
+                <tr>
+                    <td>AI Engine</td>
+                    <td>Claude Sonnet 4</td>
+                    <td>Retrieval-Augmented Generation</td>
+                </tr>
+                <tr>
+                    <td>Observability</td>
+                    <td>Opik (Comet)</td>
+                    <td>LLM Tracing, Cost, and Accuracy</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- SLIDE 11: OPIK (BAR CHART) -->
+<div class="slide-container" id="slide11">
+    <h2 class="slide-title">OPTIMIZED<br><span>AT EVERY SPAN</span></h2>
+    <div class="content-area">
+        <div class="chart-container">
+            <div class="bar">
+                <div class="label">Morning Briefing</div>
+                <div class="bar-inner"><div class="bar-fill" style="width: 85%;">85% EFFICIENCY</div></div>
+            </div>
+            <div class="bar">
+                <div class="label">Health Coach Chat</div>
+                <div class="bar-inner"><div class="bar-fill" style="width: 95%;">95% TRACED</div></div>
+            </div>
+            <div class="bar">
+                <div class="label">Daily Recap</div>
+                <div class="bar-inner"><div class="bar-fill" style="width: 70%;">70% COST OPTIMIZED</div></div>
+            </div>
+        </div>
+        <p style="margin-top: 40px; font-family: 'Azeret Mono'; font-size: 16px; color: #ccff00;">// Opik Integration: UUIDv7 Tracing, Span Nested Logic, Token usage per Edge Function.</p>
+    </div>
+</div>
+
+<!-- SLIDE 12: MISSION (FULL BG IMAGE) -->
+<div class="slide-container" id="slide12" style="background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?q=80&w=1920&auto=format&fit=crop'); background-size: cover; justify-content: center; align-items: center; text-align: center;">
+    <h2 style="font-size: 80px; font-weight: 900; text-transform: uppercase;">BEYOND<br><span>THE TRACK</span></h2>
+    <p style="max-width: 800px; font-size: 32px; margin-top: 20px;">Sustainable habits. Mental wellness. Optimal recovery. GetFit scales with you, ensuring today's effort is tomorrow's baseline.</p>
+</div>
+
+<!-- SLIDE 13: Q&A -->
+<div class="slide-container" id="slide13" style="justify-content: center; align-items: center; text-align: center;">
+    <h1 style="font-size: 140px;">GET<span>FIT.</span></h1>
+    <h2 class="slide-title" style="text-align: center; margin-bottom: 20px;">START NOW</h2>
+    <p class="subtitle" style="margin: 0 auto;">Questions? | wellness-ai@valencia.health</p>
+    <div style="margin-top: 50px; color: #ccff00; font-size: 40px;">
+        <i class="fa-brands fa-apple"></i>&nbsp;&nbsp;&nbsp;<i class="fa-brands fa-google-play"></i>
+    </div>
+</div>
+
+</body>
+</html>

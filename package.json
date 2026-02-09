@@ -1,5 +1,5 @@
 {
-  "name": "valencia-health",
+  "name": "getfit",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "scripts": {
@@ -7,7 +7,8 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "test": "jest"
+    "test": "jest",
+    "generate-logo": "node scripts/generate-logo.js"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
@@ -23,12 +24,14 @@
     "expo-linking": "~8.0.0",
     "expo-router": "~6.0.0",
     "expo-secure-store": "~15.0.0",
+    "expo-splash-screen": "^31.0.13",
     "expo-sqlite": "~16.0.0",
     "expo-status-bar": "~3.0.0",
     "lucide-react-native": "^0.563.0",
     "nativewind": "^4.1.0",
     "opik": "^1.9.98",
     "react": "19.1.0",
+    "react-dom": "19.1.0",
     "react-native": "0.81.5",
     "react-native-gesture-handler": "~2.28.0",
     "react-native-markdown-display": "^7.0.2",
@@ -36,6 +39,7 @@
     "react-native-safe-area-context": "5.6.2",
     "react-native-screens": "~4.16.0",
     "react-native-url-polyfill": "^3.0.0",
+    "react-native-web": "^0.21.0",
     "react-native-worklets": "0.5.1",
     "tailwindcss": "^3.4.19",
     "valencia-health-bridge": "file:./modules/health-bridge"
@@ -49,6 +53,7 @@
     "eas-cli": "^16.28.0",
     "jest": "^29.7.0",
     "jest-expo": "~54.0.0",
+    "sharp": "^0.34.5",
     "typescript": "~5.9.0"
   },
   "private": true

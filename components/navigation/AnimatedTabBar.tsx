@@ -1,12 +1,12 @@
-import React from 'react';
+import React, { useRef, useEffect } from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   StyleSheet,
   Platform,
-  Dimensions,
   useColorScheme,
+  ScrollView,
 } from 'react-native';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -19,9 +19,12 @@ import Animated, {
 import * as Haptics from 'expo-haptics';
 import { TabBarIcon, TAB_ICONS } from './TabBarIcon';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
-const ACTIVE_COLOR = '#007AFF';
-const INACTIVE_COLOR = '#8E8E93';
+const ACTIVE_COLOR_LIGHT = '#16a34a';
+const ACTIVE_COLOR_DARK = '#d6fe51';
+const INACTIVE_LIGHT = '#6b7280';
+const INACTIVE_DARK = 'rgba(255,255,255,0.5)';
+const MIN_TAB_WIDTH = 68;
+const HORIZONTAL_PADDING = 16;
 
 export function AnimatedTabBar({
   state,
@@ -31,20 +34,27 @@ export function AnimatedTabBar({
   const insets = useSafeAreaInsets();
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
+  const scrollRef = useRef<ScrollView>(null);
 
   const visibleRoutes = state.routes.filter((route) => {
     const { options } = descriptors[route.key];
     return (options as any).href !== null;
   });
 
-  const TAB_WIDTH = SCREEN_WIDTH / visibleRoutes.length;
-
   const activeVisibleIndex = visibleRoutes.findIndex(
     (route) => route.key === state.routes[state.index].key
   );
 
-  const androidBgColor = isDark ? '#1C1C1E' : '#F2F2F7';
-  const borderColor = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)';
+  useEffect(() => {
+    const offset = activeVisibleIndex * MIN_TAB_WIDTH;
+    scrollRef.current?.scrollTo({
+      x: Math.max(0, offset - 60),
+      animated: true,
+    });
+  }, [activeVisibleIndex]);
+
+  const androidBgColor = isDark ? '#000000' : '#F5F7F4';
+  const borderColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
 
   return (
     <View style={[
@@ -60,7 +70,13 @@ export function AnimatedTabBar({
         />
       )}
 
-      <View style={styles.tabsContainer}>
+      <ScrollView
+        ref={scrollRef}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+        style={styles.scrollView}
+      >
         {visibleRoutes.map((route, index) => {
           const { options } = descriptors[route.key];
           const label = options.title || route.name;
@@ -97,11 +113,11 @@ export function AnimatedTabBar({
               isFocused={isFocused}
               onPress={onPress}
               onLongPress={onLongPress}
-              width={TAB_WIDTH}
+              isDark={isDark}
             />
           );
         })}
-      </View>
+      </ScrollView>
     </View>
   );
 }
@@ -112,7 +128,7 @@ interface TabItemProps {
   isFocused: boolean;
   onPress: () => void;
   onLongPress: () => void;
-  width: number;
+  isDark: boolean;
 }
 
 function TabItem({
@@ -121,25 +137,25 @@ function TabItem({
   isFocused,
   onPress,
   onLongPress,
-  width,
+  isDark,
 }: TabItemProps) {
   const scale = useSharedValue(1);
 
-  const animatedStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ scale: scale.value }],
-    };
-  });
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+  }));
 
   const handlePressIn = () => {
-    scale.value = withSpring(0.9, { damping: 15, stiffness: 400 });
+    scale.value = withSpring(0.92, { damping: 15, stiffness: 400 });
   };
 
   const handlePressOut = () => {
     scale.value = withSpring(1, { damping: 15, stiffness: 400 });
   };
 
-  const color = isFocused ? ACTIVE_COLOR : INACTIVE_COLOR;
+  const color = isFocused
+    ? (isDark ? ACTIVE_COLOR_DARK : ACTIVE_COLOR_LIGHT)
+    : (isDark ? INACTIVE_DARK : INACTIVE_LIGHT);
 
   return (
     <TouchableOpacity
@@ -150,7 +166,7 @@ function TabItem({
       onLongPress={onLongPress}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
-      style={[styles.tabItem, { width }]}
+      style={styles.tabItem}
       activeOpacity={1}
     >
       <Animated.View style={[styles.tabItemContent, animatedStyle]}>
@@ -164,10 +180,8 @@ function TabItem({
           />
         )}
         <Text
-          style={[
-            styles.label,
-            { color, fontWeight: isFocused ? '600' : '500' },
-          ]}
+          style={[styles.label, { color, fontWeight: isFocused ? '700' : '500' }]}
+          numberOfLines={1}
         >
           {label}
         </Text>
@@ -182,26 +196,33 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: Platform.OS === 'ios' ? 'transparent' : '#F2F2F7',
+    backgroundColor: Platform.OS === 'ios' ? 'transparent' : '#F5F7F4',
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: 'rgba(0,0,0,0.08)',
     overflow: 'hidden',
   },
-  tabsContainer: {
+  scrollView: {
+    flexGrow: 0,
+  },
+  scrollContent: {
     flexDirection: 'row',
-    height: 50,
+    paddingHorizontal: HORIZONTAL_PADDING,
   },
   tabItem: {
+    minWidth: MIN_TAB_WIDTH,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },
   tabItemContent: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingTop: 6,
   },
   label: {
     fontSize: 10,
-    marginTop: 2,
+    maxWidth: 52,
+    textAlign: 'center',
+    marginTop: 4,
   },
 });

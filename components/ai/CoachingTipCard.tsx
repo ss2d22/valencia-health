@@ -22,10 +22,10 @@ interface CoachingTipCardProps {
 }
 
 const categoryConfig: Record<CoachingCategory, { icon: string; color: string; bgColor: string; label: string }> = {
-  move: { icon: 'walk', color: '#FF3B30', bgColor: 'bg-move/15', label: 'Move' },
-  train: { icon: 'barbell', color: '#34C759', bgColor: 'bg-train/15', label: 'Train' },
-  recover: { icon: 'moon', color: '#007AFF', bgColor: 'bg-recover/15', label: 'Recover' },
-  general: { icon: 'fitness', color: '#5856D6', bgColor: 'bg-secondary/15', label: 'Wellness' },
+  move: { icon: 'walk', color: '#ef4444', bgColor: 'bg-move/15', label: 'Move' },
+  train: { icon: 'barbell', color: '#16a34a', bgColor: 'bg-train/15', label: 'Train' },
+  recover: { icon: 'moon', color: '#0ea5e9', bgColor: 'bg-recover/15', label: 'Recover' },
+  general: { icon: 'fitness', color: '#0d9488', bgColor: 'bg-secondary/15', label: 'Wellness' },
 };
 
 export function CoachingTipCard({ category, autoLoad = false }: CoachingTipCardProps) {
@@ -81,18 +81,18 @@ export function CoachingTipCard({ category, autoLoad = false }: CoachingTipCardP
     return (
       <Card onPress={handleGenerate}>
         <View className="flex-row items-center">
-          <View className="w-10 h-10 rounded-full bg-move/15 items-center justify-center">
-            <Ionicons name="alert-circle" size={20} color="#FF3B30" />
+          <View className="w-11 h-11 rounded-2xl bg-move/15 items-center justify-center">
+            <Ionicons name="alert-circle" size={20} color="#ef4444" />
           </View>
           <View className="flex-1 ml-3">
-            <Text className="text-[15px] font-semibold text-black dark:text-white">
+            <Text className="text-[15px] font-semibold text-white">
               Something went wrong
             </Text>
-            <Text className="text-[12px] text-[#8E8E93]" numberOfLines={1}>
+            <Text className="text-[12px] text-white/50" numberOfLines={1}>
               {localError}
             </Text>
           </View>
-          <Ionicons name="refresh" size={18} color="#007AFF" />
+          <Ionicons name="refresh" size={18} color="#d6fe51" />
         </View>
       </Card>
     );
@@ -102,7 +102,7 @@ export function CoachingTipCard({ category, autoLoad = false }: CoachingTipCardP
     return (
       <Card onPress={handleGenerate}>
         <View className="flex-row items-center">
-          <View className={`w-10 h-10 rounded-full ${categoryConfig[category || 'general'].bgColor} items-center justify-center`}>
+            <View className={`w-11 h-11 rounded-2xl ${categoryConfig[category || 'general'].bgColor} items-center justify-center`}>
             <Ionicons
               name={categoryConfig[category || 'general'].icon as any}
               size={20}
@@ -110,10 +110,10 @@ export function CoachingTipCard({ category, autoLoad = false }: CoachingTipCardP
             />
           </View>
           <View className="flex-1 ml-3">
-            <Text className="text-[15px] font-semibold text-black dark:text-white">
+            <Text className="text-[15px] font-semibold text-white">
               Get a Coaching Tip
             </Text>
-            <Text className="text-[12px] text-[#8E8E93]">
+            <Text className="text-[12px] text-white/50">
               {category ? `Personalized ${categoryConfig[category].label.toLowerCase()} advice` : 'AI analyzes your weakest area'}
             </Text>
           </View>
@@ -127,7 +127,7 @@ export function CoachingTipCard({ category, autoLoad = false }: CoachingTipCardP
     return (
       <Card>
         <View className="flex-row items-center">
-          <View className="w-10 h-10 rounded-full bg-[#E5E5EA] dark:bg-[#38383A] items-center justify-center">
+          <View className="w-11 h-11 rounded-2xl bg-white/15 items-center justify-center">
             <Animated.View
               entering={FadeIn}
               style={{
@@ -135,16 +135,16 @@ export function CoachingTipCard({ category, autoLoad = false }: CoachingTipCardP
                 height: 20,
                 borderRadius: 10,
                 borderWidth: 2,
-                borderColor: '#007AFF',
+                borderColor: '#d6fe51',
                 borderTopColor: 'transparent',
               }}
             />
           </View>
           <View className="flex-1 ml-3">
-            <Text className="text-[15px] font-semibold text-black dark:text-white">
+            <Text className="text-[15px] font-semibold text-white">
               Analyzing your data...
             </Text>
-            <Text className="text-[12px] text-[#8E8E93]">
+            <Text className="text-[12px] text-white/50">
               Finding the best tip for you
             </Text>
           </View>
@@ -158,28 +158,28 @@ export function CoachingTipCard({ category, autoLoad = false }: CoachingTipCardP
       <Card>
         <View className="flex-row items-center justify-between mb-2">
           <View className="flex-row items-center">
-            <View className={`w-8 h-8 rounded-full ${config.bgColor} items-center justify-center mr-2`}>
+            <View className={`w-9 h-9 rounded-2xl ${config.bgColor} items-center justify-center mr-2`}>
               <Ionicons name={config.icon as any} size={16} color={config.color} />
             </View>
             <View>
-              <Text className="text-[15px] font-semibold text-black dark:text-white">
+              <Text className="text-[15px] font-semibold text-white">
                 {config.label} Tip
               </Text>
               {wasAutoSelected && (
-                <Text className="text-[10px] text-[#8E8E93]">
+                <Text className="text-[10px] text-white/50">
                   Focus area detected
                 </Text>
               )}
             </View>
           </View>
-          <Text className="text-[10px] text-[#8E8E93] uppercase">AI</Text>
+          <Text className="text-[10px] text-white/50 uppercase">AI</Text>
         </View>
 
-        <Text className="text-[13px] text-[#3C3C43] dark:text-[#EBEBF5] leading-5">
+        <Text className="text-[13px] text-white/90 leading-5">
           {tip}
         </Text>
 
-        <View className="flex-row items-center justify-between mt-3 pt-2 border-t border-borderLight dark:border-[#38383A]">
+        <View className="flex-row items-center justify-between mt-3 pt-2 border-t border-white/10">
           <View className="flex-row">
             {(['move', 'train', 'recover'] as CoachingCategory[]).map((cat) => (
               <Pressable
@@ -208,10 +208,10 @@ export function CoachingTipCard({ category, autoLoad = false }: CoachingTipCardP
 
           <Pressable
             onPress={handleGenerate}
-            className="flex-row items-center px-2 py-1 rounded-lg active:bg-[#E5E5EA] dark:active:bg-[#38383A]"
+            className="flex-row items-center px-2 py-1 rounded-lg active:bg-white/10"
           >
-            <Ionicons name="sparkles" size={14} color="#007AFF" />
-            <Text className="text-[12px] text-primary ml-1">New tip</Text>
+            <Ionicons name="sparkles" size={14} color="#d6fe51" />
+            <Text className="text-[12px] text-primary-dark ml-1">New tip</Text>
           </Pressable>
         </View>
       </Card>

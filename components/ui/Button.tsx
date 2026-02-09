@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { Pressable, Text, ActivityIndicator, StyleSheet, useColorScheme } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -41,12 +41,12 @@ export function Button({
   }));
 
   const handlePressIn = () => {
-    scale.value = withSpring(0.97, { damping: 15, stiffness: 300 });
+    scale.value = withSpring(0.96, { damping: 12, stiffness: 350 });
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
   };
 
   const handlePressOut = () => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 300 });
+    scale.value = withSpring(1, { damping: 12, stiffness: 350 });
   };
 
   const sizeClasses = {
@@ -62,7 +62,7 @@ export function Button({
   };
 
   const variantClasses = {
-    filled: 'bg-primary',
+    filled: 'bg-primary dark:bg-primary-dark',
     gray: 'bg-surface dark:bg-[#2C2C2E]',
     tinted: 'bg-primary/10 dark:bg-primary/20',
     plain: 'bg-transparent',
@@ -70,15 +70,15 @@ export function Button({
 
   const textColorClasses = {
     filled: 'text-white',
-    gray: 'text-primary',
-    tinted: 'text-primary',
-    plain: 'text-primary',
+    gray: 'text-primary dark:text-primary-dark',
+    tinted: 'text-primary dark:text-primary-dark',
+    plain: 'text-primary dark:text-primary-dark',
   };
 
   return (
     <AnimatedPressable
       className={`
-        flex-row items-center justify-center rounded-ios
+        flex-row items-center justify-center rounded-2xl
         ${variantClasses[variant]}
         ${sizeClasses[size]}
         ${disabled || loading ? 'opacity-40' : ''}
@@ -92,7 +92,7 @@ export function Button({
       disabled={disabled || loading}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'filled' ? '#FFFFFF' : '#007AFF'} />
+        <ActivityIndicator color={variant === 'filled' ? '#FFFFFF' : '#d6fe51'} />
       ) : (
         <>
           {leftIcon && <>{leftIcon}</>}
@@ -116,10 +116,10 @@ export function Button({
 
 const styles = StyleSheet.create({
   filledShadow: {
-    shadowColor: '#007AFF',
+    shadowColor: '#d6fe51',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
+    shadowOpacity: 0.25,
+    shadowRadius: 6,
     elevation: 3,
   },
 });

@@ -36,27 +36,29 @@ export default function AuthCallbackScreen() {
     router.replace('/(auth)/login');
   };
 
+  const accentColor = theme.colors.primary;
+
   return (
-    <SafeAreaView className="flex-1 bg-background dark:bg-slate-900">
+    <SafeAreaView className="flex-1 bg-black">
       <View className="flex-1 items-center justify-center px-6">
         <View
-          className="w-24 h-24 rounded-full mb-6 items-center justify-center"
-          style={{ backgroundColor: theme.colors.primary + '20' }}
+          className="w-24 h-24 rounded-3xl mb-6 items-center justify-center"
+          style={{ backgroundColor: accentColor + '25' }}
         >
           {status === 'loading' && (
-            <ActivityIndicator size="large" color={theme.colors.primary} />
+            <ActivityIndicator size="large" color={accentColor} />
           )}
-          {status === 'success' && <Text className="text-5xl">✓</Text>}
-          {status === 'error' && <Text className="text-5xl">✗</Text>}
+          {status === 'success' && <Text className="text-5xl text-primary-dark">✓</Text>}
+          {status === 'error' && <Text className="text-5xl text-danger">✗</Text>}
         </View>
 
-        <Text className="text-2xl font-bold text-text dark:text-white mb-4 text-center">
+        <Text className="text-2xl font-bold text-white mb-4 text-center">
           {status === 'loading' && 'Verifying...'}
           {status === 'success' && 'Success!'}
           {status === 'error' && 'Verification Failed'}
         </Text>
 
-        <Text className="text-base text-textSecondary dark:text-slate-400 text-center mb-8">
+        <Text className="text-base text-white/60 text-center mb-8">
           {message}
         </Text>
 

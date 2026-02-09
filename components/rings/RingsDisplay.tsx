@@ -31,22 +31,22 @@ export function RingsDisplay({
     {
       label: 'Move',
       progress: scores.moveScore,
-      color: '#FF3B30',
-      gradientColors: ['#FF6961', '#FF3B30'] as [string, string],
+      color: '#ef4444',
+      gradientColors: ['#f87171', '#ef4444'] as [string, string],
       delay: 0,
     },
     {
       label: 'Train',
       progress: scores.trainScore,
-      color: '#34C759',
-      gradientColors: ['#6DD58C', '#34C759'] as [string, string],
+      color: '#16a34a',
+      gradientColors: ['#22c55e', '#16a34a'] as [string, string],
       delay: 200,
     },
     {
       label: 'Recover',
       progress: scores.recoverScore,
-      color: '#007AFF',
-      gradientColors: ['#5AC8FA', '#007AFF'] as [string, string],
+      color: '#0ea5e9',
+      gradientColors: ['#38bdf8', '#0ea5e9'] as [string, string],
       delay: 400,
     },
   ];

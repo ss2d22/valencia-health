@@ -65,8 +65,8 @@ export function WeeklyInsightsCard({ duelId }: WeeklyInsightsCardProps) {
       <Animated.View style={animatedStyle}>
         <Card onPress={handleGenerate}>
           <View className="flex-row items-center">
-            <View className="w-10 h-10 rounded-full bg-secondary/15 items-center justify-center">
-              <Ionicons name="analytics" size={22} color="#5856D6" />
+            <View className="w-11 h-11 rounded-2xl bg-secondary/15 items-center justify-center">
+              <Ionicons name="analytics" size={22} color="#0d9488" />
             </View>
             <View className="flex-1 ml-3">
               <Text className="text-[15px] font-semibold text-black dark:text-white">
@@ -87,8 +87,8 @@ export function WeeklyInsightsCard({ duelId }: WeeklyInsightsCardProps) {
     return (
       <Card>
         <View className="items-center py-4">
-          <View className="w-12 h-12 rounded-full bg-secondary/15 items-center justify-center mb-3">
-            <Ionicons name="analytics" size={24} color="#5856D6" />
+          <View className="w-14 h-14 rounded-2xl bg-secondary/15 items-center justify-center mb-3">
+            <Ionicons name="analytics" size={24} color="#0d9488" />
           </View>
           <Text className="text-[15px] font-semibold text-black dark:text-white mb-1">
             Analyzing your week...
@@ -116,8 +116,8 @@ export function WeeklyInsightsCard({ duelId }: WeeklyInsightsCardProps) {
         <Pressable onPress={toggleExpand}>
           <View className="flex-row items-center justify-between mb-3">
             <View className="flex-row items-center">
-              <View className="w-8 h-8 rounded-full bg-secondary/15 items-center justify-center mr-2">
-                <Ionicons name="analytics" size={18} color="#5856D6" />
+              <View className="w-9 h-9 rounded-2xl bg-secondary/15 items-center justify-center mr-2">
+                <Ionicons name="analytics" size={18} color="#0d9488" />
               </View>
               <Text className="text-[15px] font-semibold text-black dark:text-white">
                 Weekly Insights
@@ -181,7 +181,7 @@ export function WeeklyInsightsCard({ duelId }: WeeklyInsightsCardProps) {
                 onPress={handleGenerate}
                 className="flex-row items-center px-2 py-1 rounded-lg active:bg-[#E5E5EA] dark:active:bg-[#38383A]"
               >
-                <Ionicons name="refresh" size={14} color="#007AFF" />
+                <Ionicons name="refresh" size={14} color="#16a34a" />
                 <Text className="text-[12px] text-primary ml-1">Refresh</Text>
               </Pressable>
             </View>

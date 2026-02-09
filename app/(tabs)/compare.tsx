@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { View, Text, ScrollView, ActivityIndicator, TouchableOpacity, Pressable } from 'react-native';
+import { View, Text, ScrollView, ActivityIndicator, TouchableOpacity, Pressable, useColorScheme } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, {
   FadeInDown,
@@ -12,6 +12,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { Card } from '@/components/ui/Card';
+import { SportyScreenHeader } from '@/components/layout/SportyScreenHeader';
 import { useDuels } from '@/lib/duels/useDuels';
 import { useAuth } from '@/lib/supabase/AuthProvider';
 import { supabase } from '@/lib/supabase/client';
@@ -19,8 +20,9 @@ import { format, subDays, startOfWeek, endOfWeek, startOfMonth, endOfMonth } fro
 import type { DailyScores } from '@/types/health';
 import * as Haptics from 'expo-haptics';
 
-const USER_COLOR = '#007AFF'; // Blue for user
-const OPPONENT_COLOR = '#FF9500'; // Orange for opponent
+const USER_COLOR_LIGHT = '#16a34a';
+const USER_COLOR_DARK = '#d6fe51';
+const OPPONENT_COLOR = '#f59e0b';
 
 type ViewMode = 'daily' | 'weekly' | 'monthly';
 type TabType = 'scores' | 'health';
@@ -39,6 +41,9 @@ interface DailyMetric {
 }
 
 export default function CompareScreen() {
+  const colorScheme = useColorScheme();
+  const USER_COLOR = colorScheme === 'dark' ? USER_COLOR_DARK : USER_COLOR_LIGHT;
+
   const [viewMode, setViewMode] = useState<ViewMode>('daily');
   const [activeTab, setActiveTab] = useState<TabType>('scores');
   const [isLoading, setIsLoading] = useState(true);
@@ -222,18 +227,16 @@ export default function CompareScreen() {
 
   if (!isDuelsLoading && !activeDuel) {
     return (
-      <SafeAreaView className="flex-1 bg-[#F2F2F7] dark:bg-black" edges={['top']}>
-        <View className="px-4 pt-1 pb-2 bg-[#F2F2F7] dark:bg-black">
-          <Text className="text-[28px] font-bold text-black dark:text-white">Compare</Text>
-        </View>
+      <SafeAreaView className="flex-1 bg-black" edges={['top']}>
+        <SportyScreenHeader title="Compare" subtitle="You vs your opponent" />
         <View className="flex-1 items-center justify-center px-6">
-          <View className="w-12 h-12 rounded-full bg-surface dark:bg-[#1C1C1E] items-center justify-center mb-2">
-            <Ionicons name="stats-chart-outline" size={24} color="#8E8E93" />
+          <View className="w-12 h-12 rounded-full bg-white/10 items-center justify-center mb-2">
+            <Ionicons name="stats-chart-outline" size={24} color="rgba(255,255,255,0.5)" />
           </View>
-          <Text className="text-[18px] font-bold text-black dark:text-white mb-1 text-center">
+          <Text className="text-[18px] font-bold text-white mb-1 text-center">
             No Active Duel
           </Text>
-          <Text className="text-[13px] text-[#8E8E93] text-center">
+          <Text className="text-[13px] text-white/50 text-center">
             Create or join a duel to compare progress.
           </Text>
         </View>
@@ -243,45 +246,40 @@ export default function CompareScreen() {
 
   if (isLoading || isDuelsLoading) {
     return (
-      <SafeAreaView className="flex-1 bg-[#F2F2F7] dark:bg-black items-center justify-center">
-        <ActivityIndicator size="large" color="#007AFF" />
-        <Text className="text-[15px] text-[#8E8E93] mt-4">Loading comparison...</Text>
+      <SafeAreaView className="flex-1 bg-black items-center justify-center">
+        <ActivityIndicator size="large" color={USER_COLOR} />
+        <Text className="text-[15px] text-white/60 mt-4">Loading comparison...</Text>
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F2F2F7] dark:bg-black" edges={['top']}>
+    <SafeAreaView className="flex-1 bg-black" edges={['top']}>
       <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 100 }}>
-        <Animated.View
-          entering={FadeIn.duration(300)}
-          className="px-4 pt-1 pb-2 bg-[#F2F2F7] dark:bg-black"
-        >
-          <Text className="text-[28px] font-bold text-black dark:text-white">Compare</Text>
-          <Text className="text-[13px] text-[#8E8E93]">
-            You vs {opponentName}
-          </Text>
-        </Animated.View>
+        <SportyScreenHeader
+          title="Compare"
+          subtitle={`You vs ${opponentName}`}
+        />
 
         <Animated.View
           entering={FadeInDown.delay(100).springify()}
           className="px-4 mb-2"
         >
-          <View className="flex-row bg-[#E5E5EA] dark:bg-[#38383A] rounded-lg p-1">
+          <View className="flex-row bg-white/10 rounded-2xl p-1.5">
             <Pressable
               onPress={() => handleTabChange('scores')}
-              className={`flex-1 flex-row items-center justify-center py-2 rounded-md ${
-                activeTab === 'scores' ? 'bg-white dark:bg-[#1C1C1E]' : ''
+              className={`flex-1 flex-row items-center justify-center py-2.5 rounded-xl ${
+                activeTab === 'scores' ? 'bg-primary-dark/20' : ''
               }`}
             >
               <Ionicons
                 name="trophy"
                 size={16}
-                color={activeTab === 'scores' ? '#007AFF' : '#8E8E93'}
+                color={activeTab === 'scores' ? USER_COLOR : 'rgba(255,255,255,0.5)'}
               />
               <Text
                 className={`text-[13px] font-medium ml-1.5 ${
-                  activeTab === 'scores' ? 'text-primary' : 'text-[#8E8E93]'
+                  activeTab === 'scores' ? 'text-primary-dark' : 'text-white/50'
                 }`}
               >
                 Scores
@@ -289,18 +287,18 @@ export default function CompareScreen() {
             </Pressable>
             <Pressable
               onPress={() => handleTabChange('health')}
-              className={`flex-1 flex-row items-center justify-center py-2 rounded-md ${
-                activeTab === 'health' ? 'bg-white dark:bg-[#1C1C1E]' : ''
+              className={`flex-1 flex-row items-center justify-center py-2.5 rounded-xl ${
+                activeTab === 'health' ? 'bg-primary-dark/20' : ''
               }`}
             >
               <Ionicons
                 name="heart"
                 size={16}
-                color={activeTab === 'health' ? '#FF2D55' : '#8E8E93'}
+                color={activeTab === 'health' ? '#FF2D55' : 'rgba(255,255,255,0.5)'}
               />
               <Text
                 className={`text-[13px] font-medium ml-1.5 ${
-                  activeTab === 'health' ? 'text-move' : 'text-[#8E8E93]'
+                  activeTab === 'health' ? 'text-move' : 'text-white/50'
                 }`}
               >
                 Health Stats
@@ -313,13 +311,13 @@ export default function CompareScreen() {
           entering={FadeInDown.delay(150).springify()}
           className="px-4 mb-2"
         >
-          <View className="flex-row bg-surface dark:bg-[#2C2C2E] rounded-lg p-1">
+          <View className="flex-row bg-white/10 rounded-2xl p-1.5">
             {(['daily', 'weekly', 'monthly'] as ViewMode[]).map((mode) => (
               <TouchableOpacity
                 key={mode}
                 onPress={() => setViewMode(mode)}
-                className={`flex-1 py-1.5 rounded-md ${
-                  viewMode === mode ? 'bg-white dark:bg-[#3A3A3C]' : ''
+                className={`flex-1 py-2 rounded-xl ${
+                  viewMode === mode ? 'bg-primary-dark/20' : ''
                 }`}
                 style={viewMode === mode ? {
                   shadowColor: '#000',
@@ -331,8 +329,8 @@ export default function CompareScreen() {
                 <Text
                   className={`text-[12px] font-medium text-center ${
                     viewMode === mode
-                      ? 'text-black dark:text-white'
-                      : 'text-[#8E8E93]'
+                      ? 'text-white'
+                      : 'text-white/50'
                   }`}
                 >
                   {mode.charAt(0).toUpperCase() + mode.slice(1)}
@@ -599,6 +597,7 @@ export default function CompareScreen() {
             userMetrics={userMetrics}
             opponentMetrics={opponentMetrics}
             opponentName={opponentName}
+            userColor={USER_COLOR}
           />
         )}
       </ScrollView>
@@ -656,6 +655,7 @@ function ComparisonChart({
   formatValue,
   opponentName,
   higherIsBetter = true,
+  userColor,
 }: {
   title: string;
   icon: string;
@@ -667,6 +667,7 @@ function ComparisonChart({
   formatValue?: (val: number) => string;
   opponentName: string;
   higherIsBetter?: boolean;
+  userColor: string;
 }) {
   const chartData = useMemo(() => {
     const allDates = [...new Set([
@@ -723,7 +724,7 @@ function ComparisonChart({
       <View className="flex-row mb-4">
         <View className="flex-1">
           <View className="flex-row items-center mb-1">
-            <View className="w-3 h-3 rounded-sm mr-2" style={{ backgroundColor: USER_COLOR }} />
+            <View className="w-3 h-3 rounded-sm mr-2" style={{ backgroundColor: userColor }} />
             <Text className="text-[11px] text-[#8E8E93]">You</Text>
           </View>
           <Text className={`text-[24px] font-bold ${userWins ? 'text-primary' : 'text-black dark:text-white'}`}>
@@ -752,7 +753,7 @@ function ComparisonChart({
               <View className="flex-row items-end" style={{ height: CHART_HEIGHT - 20 }}>
                 <AnimatedBar
                   height={(data.userValue / maxValue) * (CHART_HEIGHT - 20)}
-                  color={USER_COLOR}
+                  color={userColor}
                   delay={index * 50}
                 />
                 <View className="w-1" />
@@ -782,6 +783,7 @@ function VitalsGauge({
   oppValue,
   unit,
   higherIsBetter = true,
+  userColor,
 }: {
   label: string;
   icon: string;
@@ -790,6 +792,7 @@ function VitalsGauge({
   oppValue: number | null;
   unit: string;
   higherIsBetter?: boolean;
+  userColor: string;
 }) {
   const userWins = useMemo(() => {
     if (userValue === null || oppValue === null) return false;
@@ -826,7 +829,7 @@ function VitalsGauge({
 
       <View className="flex-row items-center justify-between mb-2">
         <View className="flex-row items-center">
-          <View className="w-2.5 h-2.5 rounded-sm mr-1.5" style={{ backgroundColor: USER_COLOR }} />
+          <View className="w-2.5 h-2.5 rounded-sm mr-1.5" style={{ backgroundColor: userColor }} />
           <Text className={`text-[18px] font-bold ${userWins ? 'text-primary' : 'text-black dark:text-white'}`}>
             {userValue ?? '—'}
           </Text>
@@ -844,7 +847,7 @@ function VitalsGauge({
       {/* Comparison Bar */}
       <View className="h-2 bg-[#F2F2F7] dark:bg-[#2C2C2E] rounded-full overflow-hidden flex-row">
         <Animated.View
-          style={[barStyle, { backgroundColor: USER_COLOR }]}
+          style={[barStyle, { backgroundColor: userColor }]}
           className="h-full rounded-l-full"
         />
         <View style={{ backgroundColor: OPPONENT_COLOR }} className="flex-1 h-full rounded-r-full" />
@@ -858,10 +861,12 @@ function HealthStatsTab({
   userMetrics,
   opponentMetrics,
   opponentName,
+  userColor,
 }: {
   userMetrics: DailyMetric[];
   opponentMetrics: DailyMetric[];
   opponentName: string;
+  userColor: string;
 }) {
   const formatSleep = (mins: number) => {
     const hours = Math.floor(mins / 60);
@@ -891,7 +896,7 @@ function HealthStatsTab({
       >
         <View className="flex-row items-center justify-center bg-white dark:bg-[#1C1C1E] rounded-xl py-2 px-4">
           <View className="flex-row items-center mr-6">
-            <View className="w-4 h-4 rounded mr-2" style={{ backgroundColor: USER_COLOR }} />
+            <View className="w-4 h-4 rounded mr-2" style={{ backgroundColor: userColor }} />
             <Text className="text-[13px] font-medium text-black dark:text-white">You</Text>
           </View>
           <View className="flex-row items-center">
@@ -915,6 +920,7 @@ function HealthStatsTab({
           dataKey="steps"
           unit="steps"
           opponentName={opponentName}
+          userColor={userColor}
         />
       </Animated.View>
 
@@ -932,6 +938,7 @@ function HealthStatsTab({
           dataKey="activeCalories"
           unit="kcal"
           opponentName={opponentName}
+          userColor={userColor}
         />
       </Animated.View>
 
@@ -949,6 +956,7 @@ function HealthStatsTab({
           dataKey="totalWorkoutMinutes"
           unit="min"
           opponentName={opponentName}
+          userColor={userColor}
         />
       </Animated.View>
 
@@ -967,6 +975,7 @@ function HealthStatsTab({
           unit="min"
           formatValue={(val) => formatSleep(val)}
           opponentName={opponentName}
+          userColor={userColor}
         />
       </Animated.View>
 
@@ -993,6 +1002,7 @@ function HealthStatsTab({
             oppValue={oppRestingHR}
             unit="bpm"
             higherIsBetter={false}
+            userColor={userColor}
           />
 
           <VitalsGauge
@@ -1003,6 +1013,7 @@ function HealthStatsTab({
             oppValue={oppHRV}
             unit="ms"
             higherIsBetter={true}
+            userColor={userColor}
           />
 
           <VitalsGauge
@@ -1013,6 +1024,7 @@ function HealthStatsTab({
             oppValue={oppVO2}
             unit="ml/kg/min"
             higherIsBetter={true}
+            userColor={userColor}
           />
         </Card>
       </Animated.View>

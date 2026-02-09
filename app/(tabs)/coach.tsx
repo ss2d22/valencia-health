@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, Pressable } from 'react-native';
+import { View, Text, ScrollView, Pressable, useColorScheme } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeIn, FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { HealthCoachChat, WeeklyInsightsCard, CoachingTipCard } from '@/components/ai';
 import { Card } from '@/components/ui/Card';
+import { SportyScreenHeader } from '@/components/layout/SportyScreenHeader';
 import { useDuels } from '@/lib/duels/useDuels';
 import * as Haptics from 'expo-haptics';
 
@@ -13,6 +14,8 @@ type TabType = 'chat' | 'insights';
 export default function CoachScreen() {
   const [activeTab, setActiveTab] = useState<TabType>('chat');
   const { activeDuel } = useDuels();
+  const colorScheme = useColorScheme();
+  const accentColor = colorScheme === 'dark' ? '#d6fe51' : '#16a34a';
 
   const handleTabChange = (tab: TabType) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -20,36 +23,31 @@ export default function CoachScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F2F2F7] dark:bg-black" edges={['top']}>
-      <Animated.View
-        entering={FadeIn.duration(300)}
-        className="px-4 pt-1 pb-3 bg-[#F2F2F7] dark:bg-black"
-      >
-        <Text className="text-[28px] font-bold text-black dark:text-white">AI Coach</Text>
-        <Text className="text-[13px] text-[#8E8E93]">
-          Your personal health assistant
-        </Text>
-      </Animated.View>
+    <SafeAreaView className="flex-1 bg-black" edges={['top']}>
+      <SportyScreenHeader
+        title="AI Coach"
+        subtitle="Your personal health assistant"
+      />
 
       <Animated.View
         entering={FadeInDown.delay(100).springify()}
         className="px-4 mb-3"
       >
-        <View className="flex-row bg-[#E5E5EA] dark:bg-[#38383A] rounded-lg p-1">
+        <View className="flex-row bg-white/10 rounded-2xl p-1.5">
           <Pressable
             onPress={() => handleTabChange('chat')}
-            className={`flex-1 flex-row items-center justify-center py-2 rounded-md ${
-              activeTab === 'chat' ? 'bg-white dark:bg-[#1C1C1E]' : ''
+            className={`flex-1 flex-row items-center justify-center py-2.5 rounded-xl ${
+              activeTab === 'chat' ? 'bg-primary-dark/20' : ''
             }`}
           >
             <Ionicons
               name="chatbubbles"
               size={16}
-              color={activeTab === 'chat' ? '#007AFF' : '#8E8E93'}
+              color={activeTab === 'chat' ? accentColor : 'rgba(255,255,255,0.5)'}
             />
             <Text
               className={`text-[13px] font-medium ml-1.5 ${
-                activeTab === 'chat' ? 'text-primary' : 'text-[#8E8E93]'
+                activeTab === 'chat' ? 'text-primary-dark' : 'text-white/50'
               }`}
             >
               Chat
@@ -57,18 +55,18 @@ export default function CoachScreen() {
           </Pressable>
           <Pressable
             onPress={() => handleTabChange('insights')}
-            className={`flex-1 flex-row items-center justify-center py-2 rounded-md ${
-              activeTab === 'insights' ? 'bg-white dark:bg-[#1C1C1E]' : ''
+            className={`flex-1 flex-row items-center justify-center py-2.5 rounded-xl ${
+              activeTab === 'insights' ? 'bg-primary-dark/20' : ''
             }`}
           >
             <Ionicons
               name="analytics"
               size={16}
-              color={activeTab === 'insights' ? '#007AFF' : '#8E8E93'}
+              color={activeTab === 'insights' ? accentColor : 'rgba(255,255,255,0.5)'}
             />
             <Text
               className={`text-[13px] font-medium ml-1.5 ${
-                activeTab === 'insights' ? 'text-primary' : 'text-[#8E8E93]'
+                activeTab === 'insights' ? 'text-primary-dark' : 'text-white/50'
               }`}
             >
               Insights
@@ -97,7 +95,7 @@ export default function CoachScreen() {
           </Animated.View>
 
           <Animated.View entering={FadeInDown.delay(150).springify()} className="px-4 mt-3">
-            <Text className="text-[13px] font-semibold text-black dark:text-white mb-2">
+            <Text className="text-[13px] font-semibold text-white mb-2">
               Personalized Tips
             </Text>
             <CoachingTipCard category="move" />
@@ -114,14 +112,14 @@ export default function CoachScreen() {
           <Animated.View entering={FadeInDown.delay(450).springify()} className="px-4 mt-4">
             <Card variant="inset">
               <View className="flex-row items-center">
-                <View className="w-10 h-10 rounded-full bg-primary/15 items-center justify-center mr-3">
-                  <Ionicons name="sparkles" size={20} color="#007AFF" />
+                <View className="w-10 h-10 rounded-full bg-primary-dark/20 items-center justify-center mr-3">
+                  <Ionicons name="sparkles" size={20} color={accentColor} />
                 </View>
                 <View className="flex-1">
-                  <Text className="text-[13px] font-medium text-black dark:text-white">
+                  <Text className="text-[13px] font-medium text-white">
                     Powered by Claude AI
                   </Text>
-                  <Text className="text-[11px] text-[#8E8E93]">
+                  <Text className="text-[11px] text-white/50">
                     Personalized insights based on your health data
                   </Text>
                 </View>

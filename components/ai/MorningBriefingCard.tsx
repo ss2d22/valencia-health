@@ -80,18 +80,18 @@ export function MorningBriefingCard({ onGenerated }: MorningBriefingCardProps) {
     return (
       <Card onPress={handleGenerate}>
         <View className="flex-row items-center">
-          <View className="w-10 h-10 rounded-full bg-move/15 items-center justify-center">
-            <Ionicons name="alert-circle" size={22} color="#FF3B30" />
+          <View className="w-11 h-11 rounded-2xl bg-move/15 items-center justify-center">
+            <Ionicons name="alert-circle" size={22} color="#ef4444" />
           </View>
           <View className="flex-1 ml-3">
-            <Text className="text-[15px] font-semibold text-black dark:text-white">
+            <Text className="text-[15px] font-semibold text-white">
               Something went wrong
             </Text>
-            <Text className="text-[12px] text-[#8E8E93]" numberOfLines={1}>
+            <Text className="text-[12px] text-white/50" numberOfLines={1}>
               {localError}
             </Text>
           </View>
-          <Ionicons name="refresh" size={18} color="#007AFF" />
+          <Ionicons name="refresh" size={18} color="#d6fe51" />
         </View>
       </Card>
     );
@@ -103,15 +103,15 @@ export function MorningBriefingCard({ onGenerated }: MorningBriefingCardProps) {
         <View className="flex-row items-center">
           <Animated.View
             style={pulseStyle}
-            className="w-10 h-10 rounded-full bg-warning/15 items-center justify-center"
+            className="w-11 h-11 rounded-2xl bg-warning/15 items-center justify-center"
           >
             <Ionicons name="sunny" size={22} color="#FF9500" />
           </Animated.View>
           <View className="flex-1 ml-3">
-            <Text className="text-[15px] font-semibold text-black dark:text-white">
+            <Text className="text-[15px] font-semibold text-white">
               Good Morning!
             </Text>
-            <Text className="text-[12px] text-[#8E8E93]">
+            <Text className="text-[12px] text-white/50">
               Tap to get your personalized daily briefing
             </Text>
           </View>
@@ -127,16 +127,16 @@ export function MorningBriefingCard({ onGenerated }: MorningBriefingCardProps) {
         <View className="flex-row items-center">
           <Animated.View
             style={pulseStyle}
-            className="w-10 h-10 rounded-full bg-warning/15 items-center justify-center"
+            className="w-11 h-11 rounded-2xl bg-warning/15 items-center justify-center"
           >
             <Ionicons name="sunny" size={22} color="#FF9500" />
           </Animated.View>
           <View className="flex-1 ml-3">
-            <Text className="text-[15px] font-semibold text-black dark:text-white">
+            <Text className="text-[15px] font-semibold text-white">
               Preparing your briefing...
             </Text>
             <View className="flex-row items-center mt-1">
-              <View className="h-1.5 flex-1 bg-[#E5E5EA] dark:bg-[#38383A] rounded-full overflow-hidden">
+              <View className="h-1.5 flex-1 bg-white/20 rounded-full overflow-hidden">
                 <Animated.View
                   entering={FadeIn}
                   className="h-full w-1/2 bg-warning rounded-full"
@@ -155,16 +155,16 @@ export function MorningBriefingCard({ onGenerated }: MorningBriefingCardProps) {
         <Pressable onPress={toggleExpand}>
           <View className="flex-row items-center justify-between mb-2">
             <View className="flex-row items-center">
-              <View className="w-8 h-8 rounded-full bg-warning/15 items-center justify-center mr-2">
+              <View className="w-9 h-9 rounded-2xl bg-warning/15 items-center justify-center mr-2">
                 <Ionicons name="sunny" size={18} color="#FF9500" />
               </View>
               <View>
-                <Text className="text-[15px] font-semibold text-black dark:text-white">
+                <Text className="text-[15px] font-semibold text-white">
                   {dayOfWeek} Briefing
                 </Text>
                 {streakDays > 0 && (
                   <View className="flex-row items-center">
-                    <Ionicons name="flame" size={12} color="#FF3B30" />
+                    <Ionicons name="flame" size={12} color="#ef4444" />
                     <Text className="text-[11px] text-move ml-0.5">
                       {streakDays} day streak
                     </Text>
@@ -173,11 +173,11 @@ export function MorningBriefingCard({ onGenerated }: MorningBriefingCardProps) {
               </View>
             </View>
             <View className="flex-row items-center">
-              <Text className="text-[10px] text-[#8E8E93] uppercase mr-2">AI</Text>
+              <Text className="text-[10px] text-white/50 uppercase mr-2">AI</Text>
               <Ionicons
                 name={isExpanded ? 'chevron-up' : 'chevron-down'}
                 size={16}
-                color="#8E8E93"
+                color="rgba(255,255,255,0.5)"
               />
             </View>
           </View>
@@ -185,17 +185,17 @@ export function MorningBriefingCard({ onGenerated }: MorningBriefingCardProps) {
 
         {isExpanded && (
           <Animated.View entering={FadeIn.duration(200)}>
-            <Text className="text-[13px] text-[#3C3C43] dark:text-[#EBEBF5] leading-5">
+            <Text className="text-[13px] text-white/90 leading-5">
               {briefing}
             </Text>
 
-            <View className="flex-row items-center justify-end mt-3 pt-2 border-t border-borderLight dark:border-[#38383A]">
+            <View className="flex-row items-center justify-end mt-3 pt-2 border-t border-white/10">
               <Pressable
                 onPress={handleGenerate}
-                className="flex-row items-center px-2 py-1 rounded-lg active:bg-[#E5E5EA] dark:active:bg-[#38383A]"
+                className="flex-row items-center px-2 py-1 rounded-lg active:bg-white/10"
               >
-                <Ionicons name="refresh" size={14} color="#007AFF" />
-                <Text className="text-[12px] text-primary ml-1">Refresh</Text>
+                <Ionicons name="refresh" size={14} color="#d6fe51" />
+                <Text className="text-[12px] text-primary-dark ml-1">Refresh</Text>
               </Pressable>
             </View>
           </Animated.View>
